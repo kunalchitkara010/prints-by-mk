@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Prints by MK</title>
 <meta name="description" content="Prints by MK — design, printing and delivery. Personalised prints and corporate printing.">
-<link rel="icon" href="mk-logo.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <style>
@@ -194,6 +195,12 @@ footer a{color:#D6DEF2;text-decoration:none;padding:3px 0}footer a:hover{color:v
 footer p{margin:10px 0 0;max-width:360px}
 .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid #24438a;margin-top:32px;padding-top:18px;font-size:13px;color:#B9C5E3}
 @media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fbrand{grid-column:1/-1}}
+.ctl[hidden]{display:none}
+.tpls{display:grid;gap:10px}
+.tpl{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:2px solid transparent;border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:var(--navy);min-height:44px}
+.tpl:hover{border-color:var(--line)}.tpl[aria-pressed=true]{border-color:var(--pink)}
+.tpl img{width:62px;height:88px;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.tpl b{display:block;font-size:16px}.tpl small{display:block;font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
 .view[hidden]{display:none}
 @media(max-width:860px){.detail,.qgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.links a:not(.btn){padding:10px 8px;font-size:14px}.logo img{height:32px}}
@@ -201,7 +208,7 @@ footer p{margin:10px 0 0;max-width:360px}
 </style>
 </head>
 <body>
-<header><div class="offer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v10l-6 6H4z M14 20v-6h6"/></svg><span>Get freebies with your first personalised order</span></div><div class="nav">
+<header><div class="offer"><span aria-hidden="true">🎁</span><span>Get freebies with your first personalised order</span></div><div class="nav">
 <a class="logo" href="#home" aria-label="Prints by MK home"><img src="mk-logo.png" alt="Prints by MK" width="84" height="40"></a>
 <nav class="links" aria-label="Main"><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a class="btn y" href="#quote" data-q="">Get a quote</a></nav>
 </div></header>
@@ -267,7 +274,7 @@ footer p{margin:10px 0 0;max-width:360px}
 </div></section>
 
 <section class="band" id="corporate"><div class="wrap">
-<div class="sec-head rv"><div><p class="kick" style="color:var(--yellow)">Events, launches and teams</p><h2>Corporate Prints</h2></div>
+<div class="sec-head rv"><div><p class="kick" style="color:var(--yellow)">Events, launches and teams</p><h2>Corporate Prints</h2><p class="tagline" style="color:var(--yellow);margin:10px 0 0">Your brand, printed right.</p></div>
 <p style="color:#D6DEF2">Consistent quality at volume, with design support and on-time delivery. Try your logo on any product before you ask for a quote.</p></div>
 <div class="grid" id="g-corp"></div>
 </div></section>
@@ -316,10 +323,11 @@ footer p{margin:10px 0 0;max-width:360px}
 <span class="tag" id="ptag"></span>
 <h1 id="pname"></h1>
 <p class="d" id="pdesc"></p>
+<div id="pdesigns"></div>
 <h3>Popular for</h3><div class="pills" id="pgood"></div>
 <h3>Specifications</h3><dl class="specs" id="popts"></dl>
 <p class="small" style="margin-top:10px">Typical specs. We confirm the exact size, paper and finish with your quote.</p>
-<p class="free" id="pfree" style="margin-top:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v10l-6 6H4z M14 20v-6h6"/></svg>Get freebies with your first personalised order</p>
+<p class="free" id="pfree" style="margin-top:22px"><span aria-hidden="true">🎁</span>Get freebies with your first personalised order</p>
 <div class="row" style="margin-top:24px"><a class="btn n" id="pquote" href="#quote">Get a quote</a><a class="btn wa" id="pwa" href="#">Ask on WhatsApp</a></div>
 <p class="note">Prices depend on size, quantity and finish, so every order gets its own quote. Need a size or paper that isn’t listed? Just ask.</p>
 </div>
@@ -374,7 +382,7 @@ footer p{margin:10px 0 0;max-width:360px}
 <nav aria-label="Footer"><h4>Shop</h4><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a href="#quote">Get a quote</a></nav>
 <div><h4>Talk to us</h4><a href="https://wa.me/919910639168?text=Hi%20Prints%20by%20MK!" target="_blank" rel="noopener">WhatsApp: +91 99106 39168</a><a href="https://www.instagram.com/y0ur.l0cal.printsh0p/" target="_blank" rel="noopener">Instagram: @y0ur.l0cal.printsh0p</a><a href="mailto:shop.printsbymk@gmail.com">Email: shop.printsbymk@gmail.com</a></div>
 </div>
-<div class="wrap fbot"><span>© <span id="yr">2026</span> Prints by MK</span></div>
+<div class="wrap fbot"><span>© <span id="yr">2026</span> Prints by MK</span><span>Sample photos include images by <a href="https://www.flickr.com/photos/danielbuechele/" target="_blank" rel="noopener">danielbuechele</a> and <a href="https://www.flickr.com/photos/vultilion/" target="_blank" rel="noopener">vultilion</a> on Flickr, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span></div>
 </footer>
 
 <script>
@@ -387,18 +395,19 @@ const CONFIG = {
 };
 
 const P = [
- {id:'polaroids',sec:'diy',name:'Polaroids',mock:'polaroid',blurb:'Retro instant-style prints of your phone photos.',desc:'Your photos as classic polaroid-style prints, with a white border and space for a caption. Send portrait, landscape or square photos and we match the layout to each one.',good:['Gifts','Room decor','Scrapbooks'],spec:[['Sizes','Classic 3.5 × 4.2 in, Mini 2.1 × 3.4 in, Wide 4.2 × 3.4 in'],['Paper','300 GSM photo card'],['Finish','Matte or glossy'],['Extras','Caption on each print'],['Order','Single prints or sets of 10, 20, 30+']]},
+ {id:'polaroids',sec:'diy',name:'Polaroids',mock:'polaroid',blurb:'Retro instant-style prints of your phone photos.',desc:'Your photos as classic polaroid-style prints, with a white border and space for a caption. Send portrait, landscape or square photos and we match the layout to each one.',good:['Gifts','Room decor','Scrapbooks'],spec:[['Sizes','Classic 3.5 × 4.2 in, Mini 2.1 × 3.4 in, Wide 4.2 × 3.4 in'],['Paper','300 GSM photo card'],['Finish','Matte or glossy'],['Order','Single prints or sets of 10, 20, 30+']]},
+ {id:'greeting-cards',sec:'diy',name:'Greeting Cards',mock:'greeting',blurb:'Folded cards with your photo and message.',desc:'Folded greeting cards with your photo on the front and your own message inside. Made for birthdays, anniversaries, festivals and thank-yous.',good:['Birthdays','Festivals','Thank-yous'],spec:[['Sizes','A6 (4.1 × 5.8 in), 5 × 7 in, square 5.5 × 5.5 in'],['Paper','300 GSM card'],['Finish','Matte or gloss'],['Inside','Blank, or printed with your message'],['Order','Single cards or sets']]},
  {id:'frames',sec:'diy',name:'Frames',mock:'frame',blurb:'Your photo, printed and framed, ready to hang.',desc:'Your favourite photo printed and framed with a clean white mount. Portrait, landscape and square layouts, for a desk or a wall.',good:['Anniversaries','Birthdays','Home decor'],spec:[['Sizes','4 × 6, 5 × 7, 8 × 10, 8 × 12, 12 × 18 in, A4, A3'],['Layout','Portrait, landscape or square, matched to your photo'],['Frame','Synthetic wood in black, white or walnut'],['Front','Glass or shatter-proof acrylic'],['Print','250 GSM photo paper, matte or glossy'],['Mount','With or without a white mount'],['Style','Table-top stand or wall hook']]},
  {id:'photo-magazines',sec:'diy',name:'Magazines',mock:'magazine',blurb:'Your own glossy magazine, starring you.',desc:'A personalised magazine with your photo on the cover, fun headlines and story pages inside. A gift people keep for years, made for birthdays, anniversaries and farewells.',good:['Birthdays','Anniversaries','Farewells'],spec:[['Sizes','A4 or A5'],['Pages','8, 12, 16 or 24 pages'],['Paper','Cover 250–300 GSM gloss, inside 130–170 GSM art paper'],['Binding','Saddle stitched (stapled spine)'],['Design','Cover, headlines and page layouts designed by us']]},
- {id:'bookmarks',sec:'diy',name:'Bookmarks',mock:'bookmark',blurb:'Personalised bookmarks with a tassel.',desc:'Slim bookmarks printed with your photo, art or a favourite line, finished with a tassel.',good:['Readers','Party favours','Book clubs'],spec:[['Sizes','Standard 2 × 6 in, Slim 1.5 × 6 in'],['Paper','350 GSM card'],['Finish','Matte or gloss lamination on both sides'],['Extras','Tassel, rounded corners'],['Order','Single pieces or sets for return gifts']]},
- {id:'posters',sec:'diy',name:'Posters',mock:'poster',blurb:'Room, event and fan-art posters in any size.',desc:'Bright, sharp posters of your photos and artwork, from small prints to large wall pieces. Portrait or landscape, matched to your image.',good:['Rooms and hostels','Events','Fan art'],spec:[['Sizes','A4, A3, 12 × 18 in, 18 × 24 in, A2, custom'],['Layout','Portrait, landscape or square, matched to your image'],['Paper','170 GSM matte or 200 GSM glossy photo paper'],['Extras','Lamination, sets and series']]},
+ {id:'bookmarks',sec:'diy',name:'Bookmarks',mock:'bookmark',blurb:'Personalised bookmarks with a tassel.',desc:'Slim bookmarks printed with your photo, art or a favourite line, finished with a tassel.',good:['Readers','Party favours','Book clubs'],spec:[['Sizes','Standard 2 × 6 in, Slim 1.5 × 6 in'],['Paper','300 GSM card'],['Finish','Matte or gloss lamination on both sides, tassel included'],['Order','Sets of 5 bookmarks']]},
+ {id:'posters',sec:'diy',name:'Posters',mock:'poster',blurb:'Room, event and fan-art posters in any size.',desc:'Bright, sharp posters of your photos and artwork, from small prints to large wall pieces. Portrait or landscape, matched to your image.',good:['Rooms and hostels','Events','Fan art'],spec:[['Sizes','A4, A3, 12 × 18 in, 18 × 24 in, A2, custom'],['Layout','Portrait, landscape or square, matched to your image'],['Paper','170 GSM matte or 200 GSM glossy photo paper']]},
  {id:'spiral',sec:'diy',name:'Spiral-bound Items',mock:'spiral',blurb:'Spiral planners, journals and photo books.',desc:'Planners, journals and photo books that lie flat and open easily, with your design on the cover.',good:['Planners','Photo books','Journals'],spec:[['Sizes','A5 (5.8 × 8.3 in), A4 (8.3 × 11.7 in)'],['Cover','300 GSM, matte or gloss laminated'],['Inside','70–100 GSM paper: ruled, plain, dotted or custom planner pages'],['Binding','Wire-O or plastic spiral'],['Pages','60 to 200 pages']]},
- {id:'calendars',sec:'diy',name:'Calendars',mock:'calendar',blurb:'Desk and wall calendars with your photos.',desc:'A calendar with a photo for every month. Your memories on show all year, with birthdays and special dates marked.',good:['New Year gifts','Family photos','Offices'],spec:[['Formats','Desk (tent) 8 × 6 in, Wall A4 or A3'],['Paper','300 GSM matte card'],['Pages','12 months, or 13 with a cover'],['Binding','Wire-O, with hanger or desk stand'],['Extras','Birthdays and dates marked, any start month']]},
+ {id:'calendars',sec:'diy',name:'Calendars',mock:'calendar',blurb:'Desk and wall calendars with your photos.',desc:'A calendar with a photo for every month. Your memories on show all year, with birthdays and special dates marked.',good:['New Year gifts','Family photos','Offices'],spec:[['Formats','Desk (tent) 8 × 6 in, Wall A4 or A3'],['Paper','300 GSM matte card'],['Pages','12 months, or 13 with a cover'],['Binding','Wire-O, with hanger or desk stand']]},
  {id:'tent-cards',sec:'diy',name:'Tent Cards',mock:'tent',blurb:'Table cards for events, cafés and occasions.',desc:'Folded table cards that stand on their own, for place names, menus, table numbers and offers.',good:['Weddings','Cafés','Events'],spec:[['Sizes','Table card 4 × 6 in (folded), place card 3.5 × 2 in'],['Paper','300–350 GSM card'],['Finish','Matte or gloss'],['Print','One side or both sides'],['Use','Names, menus, table numbers, offers']]},
  {id:'wallet-cards',sec:'diy',name:'Wallet Cards',mock:'wallet',blurb:'Pocket-size photo and message cards.',desc:'Card-sized prints of a photo or a note that fit in a wallet or phone case, made to last.',good:['Couples','Friends','Keepsakes'],spec:[['Size','3.4 × 2.1 in (standard card size)'],['Material','400 GSM laminated card, or PVC'],['Finish','Matte or glossy, rounded corners'],['Print','Photo on the front, message on the back']]},
  {id:'stickers',sec:'diy',name:'Stickers',mock:'sticker',blurb:'Waterproof vinyl stickers for laptops, bottles and phones.',desc:'Cut to the exact shape of your design, or printed as sheets with many stickers on one page. Vinyl stickers are waterproof and scratch-resistant, so they last on laptops, bottles and phones. Paper stickers suit packaging, labels and gift wrap.',good:['Laptops','Small brands','Packaging'],spec:[['Types','Die-cut singles, kiss-cut sheets, round or square labels'],['Material','Waterproof vinyl, or paper for labels'],['Finish','Matte or gloss'],['Sizes','1 to 4 in per sticker; A5 or A4 sheets']]},
  {id:'banners',sec:'corp',name:'Banners',mock:'banner',blurb:'Roll-up standees and backdrops for events.',desc:'Roll-up standees, flex banners and stage backdrops printed in strong colours that read from across the room.',good:['Events','Stores','Exhibitions'],spec:[['Types','Roll-up standee, flex banner, stage and photo backdrop'],['Sizes','Standee 2.5 × 6 ft or 3 × 6 ft; banners and backdrops to any size'],['Material','Star flex or vinyl; standee with aluminium stand and carry bag'],['Print','Indoor or outdoor inks']]},
- {id:'large-format',sec:'corp',name:'Large-Format Printing',mock:'large',blurb:'Big-scale prints for hoardings and walls.',desc:'Large-scale printing for hoardings, wall graphics, exhibition panels and shop fronts.',good:['Hoardings','Shop fronts','Exhibitions'],spec:[['Materials','Flex, vinyl, one-way vision, sunboard (3–5 mm), canvas'],['Sizes','Custom, to fit your wall or hoarding'],['Print','Indoor or outdoor inks'],['Extras','Lamination, eyelets; installation on request']]},
+ {id:'large-format',sec:'corp',name:'Large-Format Printing',mock:'large',blurb:'Big-scale prints for hoardings and walls.',desc:'Large-scale printing for hoardings, wall graphics, exhibition panels and shop fronts.',good:['Hoardings','Shop fronts','Exhibitions'],spec:[['Materials','Flex, vinyl, one-way vision, sunboard (3–5 mm), canvas'],['Sizes','Custom, to fit your wall or hoarding'],['Print','Indoor or outdoor inks']]},
  {id:'branded-products',sec:'corp',name:'Branded Products',mock:'tote',blurb:'T-shirts, bottles, bags and kits with your logo.',desc:'Your logo on things people use every day: t-shirts, bottles, tote bags and welcome kits for teams, events and clients.',good:['Welcome kits','Client gifts','Events'],spec:[['Products','T-shirts, bottles, tote bags, welcome kits'],['Print','Screen print, DTF or vinyl, depending on the product'],['Fabric','Cotton or dri-fit tees, canvas tote bags'],['Packing','Individual or bulk packing']]},
  {id:'lanyards',sec:'corp',name:'Lanyards',mock:'lanyard',blurb:'Printed lanyards and ID cards.',desc:'Branded lanyards with matching ID cards for teams, conferences and college events.',good:['Conferences','Offices','College fests'],spec:[['Width','15, 20 or 25 mm'],['Material','Polyester or satin, full-colour print'],['Fittings','Metal hook or plastic clip, card holder'],['ID cards','PVC 3.4 × 2.1 in, single or double sided, names printed']]},
  {id:'magazines',sec:'corp',name:'Magazines',mock:'magazine',blurb:'Layout and printing for magazines.',desc:'Design, layout and printing for in-house, college and event magazines, from cover to back page.',good:['Colleges','Companies','Societies'],spec:[['Sizes','A4 or A5'],['Pages','From 8 pages'],['Paper','Cover 250–300 GSM, inside 100–170 GSM art paper'],['Binding','Saddle stitched or perfect bound'],['Design','Cover, layout and typesetting']]},
@@ -407,22 +416,29 @@ const P = [
  {id:'flyers',sec:'corp',name:'Flyers',mock:'flyer',blurb:'Promotional flyers and leaflets at volume.',desc:'Flyers and leaflets for launches, offers and events, designed to be read in a glance.',good:['Launches','Offers','Events'],spec:[['Sizes','A4, A5, A6, DL'],['Paper','90–170 GSM art paper, matte or gloss'],['Print','Single or double sided, full colour'],['Order','Bulk quantities']]}
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
-const KW={polaroids:'photo prints instax retro pictures gift',frames:'photo frame wall desk portrait landscape',  'photo-magazines':'magazine personalised gift cover story birthday anniversary farewell',bookmarks:'book reading',posters:'wall art print a3 a4 room',spiral:'planner photo book album binding notebook diary journal',calendars:'calendar desk wall new year',
+const KW={'greeting-cards':'greeting card cards wishes thank you invitation festival',polaroids:'photo prints instax retro pictures gift',frames:'photo frame wall desk portrait landscape',  'photo-magazines':'magazine personalised gift cover story birthday anniversary farewell',bookmarks:'book reading',posters:'wall art print a3 a4 room',spiral:'planner photo book album binding notebook diary journal',calendars:'calendar desk wall new year',
  'tent-cards':'table card place card menu wedding',  'wallet-cards':'photo card pocket love note',stickers:'sticker label laptop bottle',banners:'standee rollup roll-up flex backdrop',
  'large-format':'hoarding flex vinyl signage board',  'branded-products':'tshirt t-shirt tee bottle bag tote merch merchandise kit hamper',lanyards:'id card badge tag',
  magazines:'booklet newsletter',catalogues:'brochure booklet leaflet',  'visiting-cards':'business card',flyers:'pamphlet leaflet handbill poster'};
 const NOW=new Date(),NY=NOW.getMonth()===11?NOW.getFullYear()+1:NOW.getFullYear();
 const OCC=[
  {id:'christmas',name:'Christmas',date:[12,25],kw:'xmas santa secret santa festive december gift',short:'Secret Santa, sorted',line:'Secret Santa sorted, stockings filled and party tables set, all with your own photos and names.',
-  items:[['branded-products','Secret Santa tote bags','A gift that goes everywhere with them'],['polaroids','Christmas memory polaroids','This year’s moments, ready for the tree'],['stickers','Festive sticker packs','For gift wrap, cards and laptops'],['tent-cards','Christmas party table cards','Names and menus for the big dinner'],['frames','Family Christmas frame','The family photo, framed in time'],['bookmarks','Stocking-filler bookmarks','Small gifts with a personal touch'],['spiral','Holiday journal','A spiral journal with their name on it'],['flyers','Christmas sale flyers','For shops and cafés running festive offers']]},
+  items:[['branded-products','Secret Santa tote bags','A gift that goes everywhere with them'],['polaroids','Christmas memory polaroids','This year’s moments, ready for the tree'],['greeting-cards','Christmas cards','Your family photo, with your own wishes inside'],['stickers','Festive sticker packs','For gift wrap, cards and laptops'],['tent-cards','Christmas party table cards','Names and menus for the big dinner'],['frames','Family Christmas frame','The family photo, framed in time'],['bookmarks','Stocking-filler bookmarks','Small gifts with a personal touch'],['spiral','Holiday journal','A spiral journal with their name on it'],['flyers','Christmas sale flyers','For shops and cafés running festive offers']]},
  {id:'new-year',name:'New Year',date:[1,1],kw:'new year nye countdown resolution party',short:'Start '+NY+' in style',line:'Start '+NY+' with your photos on the wall, your goals on paper and your brand on fresh cards.',
-  items:[['calendars',NY+' photo calendar','Twelve months of your own photos'],['spiral',NY+' planner','Plan the year in a book that’s yours'],['posters','Goals poster','Your '+NY+' goals, where you will see them'],['photo-magazines','Year-in-review magazine','The best of '+(NY-1)+', as a glossy magazine'],['tent-cards','Party table cards','For the countdown dinner'],['stickers','Countdown party stickers','Fun, festive and easy to share'],['visiting-cards','Fresh visiting cards','New year, new cards for your business'],['flyers','New Year offer flyers','Launch your New Year deals']]},
+  items:[['calendars',NY+' photo calendar','Twelve months of your own photos'],['spiral',NY+' planner','Plan the year in a book that’s yours'],['posters','Goals poster','Your '+NY+' goals, where you will see them'],['photo-magazines','Year-in-review magazine','The best of '+(NY-1)+', as a glossy magazine'],['greeting-cards','New Year cards','Wishes for '+NY+' with your photo on the front'],['tent-cards','Party table cards','For the countdown dinner'],['stickers','Countdown party stickers','Fun, festive and easy to share'],['visiting-cards','Fresh visiting cards','New year, new cards for your business'],['flyers','New Year offer flyers','Launch your New Year deals']]},
  {id:'birthday',name:'Birthday',kw:'bday birthday party kids return gift',short:'Gifts made just for them',line:'Gifts that say “made just for you”, from party table cards to a year of memories in polaroids.',
-  items:[['polaroids','Birthday polaroid set','A year of memories, printed and captioned'],['photo-magazines','Birthday magazine','Their own magazine, starring them'],['frames','Birthday photo frame','The best photo of the year, framed'],['tent-cards','Party table cards','Names and menus for the party table'],['stickers','Party sticker packs','Return gifts kids actually keep'],['posters','Birthday wall poster','A big, bright backdrop for the cake photo'],['spiral','Name-printed planner','A spiral planner with their name on it'],['bookmarks','Bookmark return gifts','Small, personal and easy to hand out']]},
+  items:[['polaroids','Birthday polaroid set','A year of memories, printed and captioned'],['photo-magazines','Birthday magazine','Their own magazine, starring them'],['frames','Birthday photo frame','The best photo of the year, framed'],['greeting-cards','Birthday cards','A card with their photo and your words'],['tent-cards','Party table cards','Names and menus for the party table'],['stickers','Party sticker packs','Return gifts kids actually keep'],['posters','Birthday wall poster','A big, bright backdrop for the cake photo'],['spiral','Name-printed planner','A spiral planner with their name on it'],['bookmarks','Bookmark return gifts','Small, personal and easy to hand out']]},
  {id:'anniversary',name:'Anniversary',kw:'anniversary couple love wedding husband wife parents',short:'Your story, printed',line:'Your story, printed. Keepsakes for couples, parents and anyone counting the years together.',
-  items:[['polaroids','Our story polaroids','Your journey, one photo at a time'],['frames','Anniversary frame','The wedding photo, finally framed'],['wallet-cards','Pocket love notes','A photo and a note to carry everywhere'],['calendars','Our year calendar','Twelve months, twelve memories'],['spiral','Memory photo book','Your years together in one book'],['photo-magazines','Our story magazine','Your love story as a glossy magazine'],['posters','Couple poster','Your favourite photo, wall-sized']]}
+  items:[['polaroids','Our story polaroids','Your journey, one photo at a time'],['frames','Anniversary frame','The wedding photo, finally framed'],['greeting-cards','Anniversary card','Your photo on the front, your words inside'],['wallet-cards','Pocket love notes','A photo and a note to carry everywhere'],['calendars','Our year calendar','Twelve months, twelve memories'],['spiral','Memory photo book','Your years together in one book'],['photo-magazines','Our story magazine','Your love story as a glossy magazine'],['posters','Couple poster','Your favourite photo, wall-sized']]}
 ];
 const occById=Object.fromEntries(OCC.map(o=>[o.id,o]));
+/* ---- ready-made designs per product: add more here (image goes in photos/templates/) ---- */
+const TPL={
+ frames:[{name:'Song frame',src:'photos/templates/frame-song.jpg',note:'Your photo styled as a music player, with your song name and artist. A5.',slot:[.1,.0705,.7993,.5185,.11]},
+         {name:'Star map',src:'photos/templates/frame-star-map.jpg',note:'The night sky over your place on your date, with your names and message. A4.'}],
+ calendars:[{name:'Photo calendar',src:'photos/templates/calendar-photo.jpg',note:'Your photo on top, with Indian holidays marked for each month. A4.',slot:[0,0,1,.219,0]},
+            {name:'Vintage stamp',src:'photos/templates/calendar-vintage.jpg',note:'Illustrated stamp-style months on textured paper. A4.'}]
+};
 function daysTo(o){if(!o.date)return null;const t0=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate());let t=new Date(NOW.getFullYear(),o.date[0]-1,o.date[1]);if(t<t0)t=new Date(NOW.getFullYear()+1,o.date[0]-1,o.date[1]);return Math.round((t-t0)/864e5);}
 OCC.sort((a,b)=>{const da=daysTo(a),db=daysTo(b),ka=da!==null&&da<=45?da:999,kb=db!==null&&db<=45?db:999;return ka-kb;});
 
@@ -485,6 +501,9 @@ const MOCK={
  notebook(c,a){shadow(c,()=>{c.fillStyle='#fff';rr(c,250,90,400,500,10);c.fill();});a(250,90,400,500,10);
    c.fillStyle='#0E2A6B';c.fillRect(250,90,26,500);c.fillStyle='rgba(0,0,0,.55)';c.fillRect(606,90,12,500);
    c.fillStyle='#fff';rr(c,330,470,220,60,8);c.fill();c.fillStyle='#0E2A6B';c.font='700 24px Poppins, sans-serif';c.textAlign='center';c.fillText('NOTES',440,509);},
+ greeting(c,a){c.fillStyle='rgba(14,42,107,.16)';c.beginPath();c.ellipse(455,560,230,18,0,0,7);c.fill();
+   c.fillStyle='#E6DCC4';c.beginPath();c.moveTo(560,92);c.lineTo(668,126);c.lineTo(668,548);c.lineTo(560,560);c.closePath();c.fill();
+   shadow(c,()=>{c.fillStyle='#fff';c.fillRect(250,92,312,468);});a(266,108,280,436);},
  frame(c,a,o){const [W,H]={landscape:[480,380],portrait:[360,480],square:[420,420]}[o]||[480,380],x=450-W/2,y=318-H/2;shadow(c,()=>{c.fillStyle='#2B2420';rr(c,x,y,W,H,6);c.fill();});c.fillStyle='#fff';c.fillRect(x+24,y+24,W-48,H-48);a(x+56,y+56,W-112,H-112);},
  bookmark(c,a){shadow(c,()=>{c.fillStyle='#fff';rr(c,375,110,150,480,12);c.fill();});a(375,110,150,480,12);
    c.fillStyle='#F3EAD3';c.beginPath();c.arc(450,145,10,0,7);c.fill();
@@ -544,7 +563,7 @@ function photoInto(cv,src){photo(src,im=>{cover(cv,im);cv.dataset.photo='1';});}
 
 /* ---------- state ---------- */
 const mine={img:null,zoom:1,ox:0,oy:0,fit:'cover'};
-let pOri='auto',cur=null,sampleV=0,quoteFor='',lastList='diy',curTheme=null,pendingTheme=null,quoteOcc=null,touched=false,pPhotos=[];
+let quoteTpl=null,pOri='auto',cur=null,sampleV=0,quoteFor='',lastList='diy',curTheme=null,pendingTheme=null,quoteOcc=null,touched=false,pPhotos=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -572,17 +591,28 @@ function oriUI(){const on=!!(cur&&ORI[cur.mock])&&sampleV<100;$('oril').hidden=!
   $('ori').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===pOri));
   const io=imgOri(mine.img);$('orimsg').textContent=pOri==='auto'?(mine.img&&sampleV<0?'Matched to your '+io+' photo':'Matches your photo when you add one'):'';}
 $('ori').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pOri=b.dataset.o;chips();drawBig();});
-function drawBig(){oriUI();if(cur){if(sampleV>=100&&pPhotos[sampleV-100])cover($('big'),pPhotos[sampleV-100]);else render($('big'),cur,curState());}$('big').classList.toggle('drag',!!(mine.img&&sampleV<0));}
+function tplsFor(p){return p&&!curTheme?(TPL[p.id]||[]):[];}
+function curTpl(){return sampleV>=200?tplsFor(cur)[sampleV-200]||null:null;}
+function editable(){const t=curTpl();return !!(mine.img&&(sampleV<0||(t&&t.slot)));}
+function drawTpl(cv,t){const c=cv.getContext('2d'),k=cv.width/900;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,900,675);scene(c);
+  const im=PH[t.src];if(!im||!im.complete||!im.naturalWidth)return;
+  const h=610,w=h*im.naturalWidth/im.naturalHeight,x=450-w/2,y=24;
+  shadow(c,()=>{c.fillStyle='#fff';c.fillRect(x,y,w,h);});c.drawImage(im,x,y,w,h);
+  if(mine.img&&t.slot){const [sx,sy,sw,sh,sr]=t.slot;makeArt(c,mine)(x+sx*w,y+sy*h,sw*w,sh*h,sr*sw*w||0);}}
+function drawBig(){oriUI();if(cur){const t=curTpl();if(t)drawTpl($('big'),t);else if(sampleV>=100&&pPhotos[sampleV-100])cover($('big'),pPhotos[sampleV-100]);else render($('big'),cur,curState());}$('big').classList.toggle('drag',editable());$('ctl').hidden=!editable();designs();}
+function designs(){const ts=tplsFor(cur),box=$('pdesigns');if(!ts.length){box.innerHTML='';return;}
+  box.innerHTML='<h3>Designs</h3><div class="tpls">'+ts.map((t,k)=>`<button type="button" class="tpl" data-k="${k}" aria-pressed="${sampleV===200+k}"><img src="${t.src}" alt="" loading="lazy"><span><b>${esc(t.name)}</b><small>${esc(t.note)}${t.slot?' Your photo goes in this design.':''}</small></span></button>`).join('')+'</div>';
+  box.querySelectorAll('.tpl').forEach(b=>b.onclick=()=>{touched=true;sampleV=200+(+b.dataset.k);chips();drawBig();if(innerWidth<860)$('big').scrollIntoView({behavior:'smooth',block:'center'});});}
 function chips(){
   const tl=curTheme?occById[curTheme].name:'Sample';
-  const items=[];pPhotos.forEach((im,k)=>{if(im)items.push({v:100+k,label:'Photo '+(k+1)});});
+  const items=[];tplsFor(cur).forEach((t,k)=>items.push({v:200+k,label:t.name}));pPhotos.forEach((im,k)=>{if(im)items.push({v:100+k,label:'Photo '+(k+1)});});
   [0,1,2].forEach(v=>items.push({v,label:tl+' '+(v+1)}));if(mine.img)items.unshift({v:-1,label:'Your design'});
   $('chips').innerHTML=items.map(it=>`<button class="chip" type="button" data-v="${it.v}" aria-pressed="${it.v===sampleV}"><canvas width="208" height="156"></canvas><span>${it.label}</span></button>`).join('');
-  $('chips').querySelectorAll('.chip').forEach(b=>{const v=+b.dataset.v,cv=b.querySelector('canvas');if(v>=100)cover(cv,pPhotos[v-100]);else render(cv,cur,v<0?mine:{v,zoom:1,ox:0,oy:0,theme:curTheme,orient:pOri});
-    b.onclick=()=>{touched=true;sampleV=v;chips();drawBig();$('ctl').hidden=!(mine.img&&v<0);};});
+  $('chips').querySelectorAll('.chip').forEach(b=>{const v=+b.dataset.v,cv=b.querySelector('canvas');if(v>=200)drawTpl(cv,tplsFor(cur)[v-200]);else if(v>=100)cover(cv,pPhotos[v-100]);else render(cv,cur,v<0?mine:{v,zoom:1,ox:0,oy:0,theme:curTheme,orient:pOri});
+    b.onclick=()=>{touched=true;sampleV=v;chips();drawBig();};});
 }
 function showProduct(p,th){
-  pOri='auto';cur=p;curTheme=th&&occById[th]&&occById[th].items.some(x=>x[0]===p.id)?th:null;sampleV=mine.img?-1:0;touched=false;pPhotos=[];lastList=p.sec==='diy'?'diy':'corporate';
+  pOri='auto';cur=p;curTheme=th&&occById[th]&&occById[th].items.some(x=>x[0]===p.id)?th:null;sampleV=mine.img?-1:0;touched=false;pPhotos=[];{const ts=tplsFor(p);if(ts.length){const si=ts.findIndex(t=>t.slot);sampleV=mine.img?(si>=0?200+si:-1):200;ts.forEach(t=>photo(t.src,()=>{if(cur===p){chips();drawBig();}}));}}lastList=p.sec==='diy'?'diy':'corporate';
   const O=curTheme?occById[curTheme]:null,tn=O?O.items.find(x=>x[0]===p.id)[1]:p.name,sl=p.sec==='diy'?'Personalised Prints':'Corporate Prints';
   $('backlink').href=O?'#'+O.id:'#'+lastList;$('backlink').textContent='← '+(O?O.name:sl);
   $('ptag').textContent=O?O.name+' · '+sl:sl;$('pfree').hidden=p.sec!=='diy';
@@ -605,7 +635,7 @@ $('file').addEventListener('change',e=>{
   if(!f.type.startsWith('image/')){$('hint').textContent='That file is not an image. Try a JPG or PNG.';return;}
   if(f.size>25*1024*1024){$('hint').textContent='That image is over 25 MB. Try a smaller one.';return;}
   const im=new Image();im.onload=()=>{mine.img=im;mine.zoom=1;mine.ox=0;mine.oy=0;mine.fit='cover';$('zoom').value=1;$('fit').textContent='Show whole image';
-    sampleV=-1;$('ctl').hidden=false;$('uplabel').textContent='Change image';
+    {const t=curTpl();if(!(t&&t.slot))sampleV=-1;}$('uplabel').textContent='Change image';
     $('hint').textContent='Drag the preview to move your image. It stays on your device and carries across every product.';chips();drawBig();};
   im.onerror=()=>{$('hint').textContent='Could not read that image. Try a JPG or PNG.';};
   im.src=URL.createObjectURL(f);e.target.value='';
@@ -614,7 +644,7 @@ $('zoom').addEventListener('input',e=>{mine.zoom=+e.target.value;drawBig();});
 $('fit').addEventListener('click',()=>{mine.fit=mine.fit==='cover'?'contain':'cover';$('fit').textContent=mine.fit==='cover'?'Show whole image':'Fill the space';drawBig();});
 $('reset').addEventListener('click',()=>{mine.zoom=1;mine.ox=0;mine.oy=0;$('zoom').value=1;drawBig();});
 let drag=null;
-$('big').addEventListener('pointerdown',e=>{if(!(mine.img&&sampleV<0))return;drag={x:e.clientX,y:e.clientY};$('big').setPointerCapture(e.pointerId);});
+$('big').addEventListener('pointerdown',e=>{if(!editable())return;drag={x:e.clientX,y:e.clientY};$('big').setPointerCapture(e.pointerId);});
 $('big').addEventListener('pointermove',e=>{if(!drag)return;const r=$('big').getBoundingClientRect(),k=900/r.width/400;
   mine.ox+=(e.clientX-drag.x)*k;mine.oy+=(e.clientY-drag.y)*k;drag={x:e.clientX,y:e.clientY};drawBig();});
 ['pointerup','pointercancel'].forEach(t=>$('big').addEventListener(t,()=>{drag=null;}));
@@ -629,7 +659,7 @@ function message(){
   const prod=pid==='other'?'Something else':(byId[pid]?byId[pid].name:'');
   let d='';if(v('date')){const t=new Date(v('date')+'T00:00');d=isNaN(t)?v('date'):t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
   const L=['Hi Prints by MK! I would like a quote.',''];
-  if(prod)L.push('Product: '+prod);if(quoteOcc&&occById[quoteOcc]&&pid===quoteFor)L.push('Occasion: '+occById[quoteOcc].name);if(v('qty'))L.push('Quantity: '+v('qty'));if(v('size'))L.push('Details: '+v('size'));
+  if(prod)L.push('Product: '+prod);if(quoteOcc&&occById[quoteOcc]&&pid===quoteFor)L.push('Occasion: '+occById[quoteOcc].name);if(quoteTpl&&pid===quoteFor)L.push('Design: '+quoteTpl);if(v('qty'))L.push('Quantity: '+v('qty'));if(v('size'))L.push('Details: '+v('size'));
   if(d)L.push('Needed by: '+d);if(v('city'))L.push('Delivery: '+v('city'));if(v('notes'))L.push('Notes: '+v('notes'));if(v('name'))L.push('Name: '+v('name'));
   if(mine.img)L.push('','I have a preview and my image ready — attaching them here.');
   return L.join('\n');
@@ -656,7 +686,7 @@ function showQuote(){
   updQuote();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
-  if(a.getAttribute('href')==='#quote'){quoteFor=a.id==='pquote'&&cur?cur.id:(a.dataset.q||'');quoteOcc=a.id==='pquote'?curTheme:null;return;}
+  if(a.getAttribute('href')==='#quote'){quoteFor=a.id==='pquote'&&cur?cur.id:(a.dataset.q||'');quoteOcc=a.id==='pquote'?curTheme:null;quoteTpl=a.id==='pquote'&&curTpl()?curTpl().name:null;return;}
   pendingTheme=a.dataset.theme||null;});
 
 /* ---------- search ---------- */
