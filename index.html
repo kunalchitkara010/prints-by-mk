@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Caveat:wght@600&family=Special+Elite&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: friendly print shop, bold and warm
    IDEA: a printed catalogue you can try your own photo on
@@ -17,7 +17,7 @@
    TYPE: Poppins, bold italic headings; LAYOUT: catalogue grid, detail split, one-column quote form */
 :root{color-scheme:light;--navy:#0E2A6B;--navy2:#163780;--cream:#F3EAD3;--yellow:#F5C230;--pink:#E8508A;--pinkd:#B8326A;--green:#1E5B3A;--ink2:#3A4A70;--line:#C9BFA6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 body{margin:0;background:var(--navy);color:#fff;font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px 
 .card:hover{transform:translateY(-4px)}
 .cream .card{background:#fff;color:var(--navy);box-shadow:0 6px 0 var(--navy)}
 #corporate .card{background:var(--navy2);border:1.5px solid #2E4F9A}
-.card canvas{width:100%;aspect-ratio:4/3;display:block}
+.card canvas,.card>img{width:100%;aspect-ratio:4/3;display:block;object-fit:cover}
 .card .t{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
 .card h3{font-size:19px;font-weight:800}
 .card p{margin:0;font-size:15px;opacity:.85;flex-grow:1}
@@ -97,6 +97,7 @@ textarea{min-height:96px;resize:vertical}
 .side{display:grid;gap:16px}
 .box{background:var(--navy);color:#fff;border-radius:20px;padding:22px}
 .box h3{font-size:20px;font-weight:800;margin-bottom:10px}
+#cmsg{white-space:pre-wrap;font-size:14px;background:var(--navy2);border-radius:12px;padding:12px;margin:0 0 14px;color:#E6ECFA;max-height:340px;overflow:auto}
 #msg{white-space:pre-wrap;font-size:14px;background:var(--navy2);border-radius:12px;padding:12px;margin:0 0 14px;color:#E6ECFA}
 .send{display:grid;gap:10px}
 #qprev{width:100%;aspect-ratio:4/3;border-radius:12px;background:#fff;display:block}
@@ -131,9 +132,9 @@ textarea{min-height:96px;resize:vertical}
 .occ{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .25s,box-shadow .25s}
 .occ:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 30px rgba(14,42,107,.25)}
 .occ canvas{width:100%;aspect-ratio:4/3;display:block}
-.occ .t{padding:4px 20px 22px}
+.occ .t{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
 .occ h3{font-size:26px;font-weight:800;font-style:italic}
-.occ p{margin:6px 0 0;font-size:15px;opacity:.95}
+.occ p{margin:0;font-size:15px;line-height:1.45;opacity:.95}
 .soon{position:absolute;top:14px;left:14px;background:var(--yellow);color:var(--navy);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
 .ohero{border-radius:28px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;color:#fff;margin-bottom:36px}
 .ohero h1{font-size:clamp(40px,6vw,68px);font-weight:800;font-style:italic;letter-spacing:-1.5px}
@@ -174,7 +175,7 @@ textarea{min-height:96px;resize:vertical}
 .card h3{font-size:15px;line-height:1.2}
 .card p{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .go{font-size:13px;margin-top:2px}
-.occ{border-radius:18px}.occ .t{padding:0 12px 14px}.occ h3{font-size:18px}.occ p{font-size:13px;line-height:1.35}
+.occ{border-radius:18px}.occ .t{padding:12px 12px 14px;gap:4px}.occ h3{font-size:18px}.occ p{font-size:13px;line-height:1.35}
 .soon{font-size:11px;top:8px;left:8px;padding:3px 9px}
 .steps{gap:12px}.step{padding:18px}.step b{font-size:19px}
 .free{font-size:13px}
@@ -201,16 +202,133 @@ footer p{margin:10px 0 0;max-width:360px}
 .tpl:hover{border-color:var(--line)}.tpl[aria-pressed=true]{border-color:var(--pink)}
 .tpl img{width:62px;height:88px;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 .tpl b{display:block;font-size:16px}.tpl small{display:block;font-size:13px;color:var(--ink2);line-height:1.4;margin-top:2px}
+.cartbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--navy2);color:#fff;flex:none;text-decoration:none}
+#cc{position:absolute;top:-6px;right:-6px;background:var(--pink);color:#fff;font-size:12px;font-weight:700;min-width:21px;height:21px;border-radius:11px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+#cc[hidden]{display:none}
+.specials{background:#163780}
+.specials .sec-head p{color:#D6DEF2}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.spc{display:flex;flex-direction:column;background:#fff;color:var(--navy);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 8px 0 var(--yellow);transition:transform .25s}
+.spc:hover{transform:translateY(-6px) rotate(-.4deg)}
+.spc img,.spc canvas{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top;display:block}
+.spc .t{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.spc .soon{position:static;align-self:flex-start}
+.spc h3{font-size:22px;font-weight:800;font-style:italic}
+.spc p{margin:0;font-size:15px;color:var(--ink2);flex-grow:1}
+.spf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;font-size:15px}.spf b{font-size:20px}.spf .go{font-weight:700;color:var(--pinkd)}
+#ospec:not(:empty){margin-bottom:36px}
+#g-sp2{grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr))}#g-sp2 .spc h3{font-size:19px}#g-sp2 .spc p{font-size:14px}
+@media(max-width:600px){#g-sp2{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#g-sp2 .spc{border-radius:16px;box-shadow:0 5px 0 var(--yellow)}#g-sp2 .spc .t{padding:10px 12px 12px;gap:4px}#g-sp2 .spc h3{font-size:15px;line-height:1.2}#g-sp2 .spc p{font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#g-sp2 .spf{font-size:13px}}
+.ospec-h{margin:0 0 16px;font-size:clamp(26px,3.4vw,36px);font-weight:800;font-style:italic}
+.bld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.bvis{position:sticky;top:120px;display:grid;gap:16px}
+.bstage{background:#fff;border-radius:24px;padding:12px;box-shadow:0 8px 0 var(--navy);display:flex;justify-content:center}
+.bstage img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:16px;background:#F7F0DE;transition:opacity .3s}
+.bstage img.land{object-fit:contain;transform:rotate(-90deg) scale(.75)}
+.bstage canvas{width:100%;aspect-ratio:4/3;border-radius:16px;display:block}
+.incl{background:#fff;border-radius:18px;padding:16px 20px}
+.incl h3,.sum h3{margin:0 0 10px;font-size:17px}
+.incl ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--ink2);font-size:15px}
+.incl li{padding-left:26px;position:relative}.incl li::before{content:"";position:absolute;left:4px;top:6px;width:11px;height:6px;border:solid var(--green);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.bform h1{font-size:clamp(36px,5vw,52px);font-weight:800;font-style:italic;letter-spacing:-1px;margin-bottom:12px}
+.bform .d{font-size:17px;color:var(--ink2);margin:0 0 10px}
+.ends{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:700;font-size:14px;padding:5px 12px;border-radius:999px;margin:0 0 18px}
+.ends[hidden]{display:none}
+.bstep{border:0;padding:0;margin:0 0 22px;min-width:0}
+.bstep legend{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:10px;padding:0}
+.bstep legend i{font-weight:500;font-size:14px;color:var(--ink2)}
+.num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:14px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:56px}
+.opt input{width:20px;height:20px;min-height:0;accent-color:var(--pink);flex:none;margin:0}
+.opt span{flex:1;display:flex;flex-direction:column}.opt b{font-size:15px}.opt small{font-size:13px;color:var(--ink2)}
+.opt em{font-style:normal;font-weight:700;white-space:nowrap}
+.opt:has(input:checked){border-color:var(--pink);background:#FFF5F9}
+.opt:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:600;font-size:15px;cursor:pointer}
+.tchip input{position:absolute;opacity:0;width:1px;height:1px}
+.tchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tchip:has(input:disabled){opacity:.45;cursor:not-allowed}
+.tchip:has(input:focus-visible){outline:3px solid var(--pink);outline-offset:2px}
+.sum{background:var(--navy);color:#fff;border-radius:22px;padding:20px 22px;margin-top:8px}
+.sum ul{margin:0 0 14px;padding-left:18px;color:#D6DEF2;font-size:15px;display:grid;gap:4px}
+.tot,.ctot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #2E4F9A;padding-top:12px;margin-bottom:14px;font-size:17px}
+.tot b,.ctot b{font-size:30px;font-weight:800}
+.sum .btn{width:100%}.sum .small{color:#B9C5E3;margin-top:10px}.err{color:#FFB3CB!important}
+.ended{margin:0;color:var(--yellow);font-weight:600}.ended a{color:#fff}
+.bbar{display:none}
+.citem{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.citem b{font-size:18px}.citem ul{margin:6px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
+.cq{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px}
+.qty button{width:40px;height:40px;border:0;background:none;font:700 20px Poppins,sans-serif;color:var(--navy);cursor:pointer}
+.qty span{min-width:26px;text-align:center;font-weight:700}
+.cp{font-weight:800;font-size:18px;min-width:90px;text-align:right}
+.rm{background:none;border:0;color:var(--pinkd);font:600 14px Poppins,sans-serif;cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline}
+.ctot{background:#fff;border-radius:18px;padding:16px 18px;border:0}
+.empty{background:#fff;border-radius:22px;padding:32px;text-align:center}.empty h3{font-size:24px;margin-bottom:8px}.empty p{color:var(--ink2)}
+.cfields{display:grid;gap:12px}.cfields .f{color:#fff}
+#cside[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:20;font-size:15px;max-width:calc(100% - 32px)}
+.toast a{color:var(--yellow);font-weight:700;margin-left:6px}
+.toast[hidden]{display:none}
+.tools[hidden]{display:none}
+@media(max-width:860px){.bld{grid-template-columns:minmax(0,1fr)}.bvis{position:static}
+ #v-build:not([hidden]) .bbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.15);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px;color:var(--navy);font-size:15px}
+ .bbar b{font-size:22px}#v-build .band{padding-bottom:110px}}
+@media(max-width:600px){.cartbtn{width:42px;height:42px}.sp-grid{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.cp{min-width:0}}
 .view[hidden]{display:none}
 @media(max-width:860px){.detail,.qgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.links a:not(.btn){padding:10px 8px;font-size:14px}.logo img{height:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+/* ---- v6 additions ---- */
+#cgrid.solo{grid-template-columns:minmax(0,1fr)}
+.cempty{display:flex;gap:24px;align-items:center;background:#fff;border-radius:24px;padding:clamp(22px,4vw,36px);box-shadow:0 8px 0 var(--navy)}
+.cempty .ic{font-size:56px;line-height:1;flex:none}.cempty h3{font-size:24px;margin:0 0 6px}.cempty p{margin:0 0 16px;color:var(--ink2);max-width:560px}
+.cempty .cta{display:flex;flex-wrap:wrap;gap:10px}
+#cgrid.solo .sgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.cname{font:800 italic 18px Poppins,sans-serif;color:var(--navy);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.cmiss{margin:8px 0 0;font-size:14px;color:var(--pinkd);font-weight:600}.cmiss button{font:700 14px Poppins,sans-serif;color:var(--navy);background:var(--yellow);border:0;border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+@media(max-width:600px){.cempty{flex-direction:column;align-items:flex-start;gap:12px}.cempty .ic{font-size:44px}}
+.ask{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:28px;padding:18px 22px;border-radius:20px;border:2px dashed currentColor}
+.ask b{display:block;font-size:19px;font-weight:800;font-style:italic}.ask span{display:block;font-size:15px;opacity:.85;margin-top:2px}
+.ask .btn{flex:none}
+.cream .ask,.wband .ask{color:var(--navy);background:#fff;border-color:var(--line)}
+#corporate .ask,.specials .ask{color:#fff;border-color:#3B5BA6}
+.ohero .ask{margin:0}
+.combo{background:#FFF4D1;border:2px solid #F0D27A;border-radius:20px;padding:16px 16px 18px;margin:0 0 24px}
+.combo h3{margin:0 0 12px;font-size:17px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}.combo h3 small{font-size:13px;font-weight:600;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.3}
+.tile i{font-style:normal;font-size:22px;flex:none;width:30px;text-align:center}
+.tile.add{background:#FFF5F9;outline:2px solid var(--pink)}
+.sugg{margin-top:28px}.sugg h3{font-size:20px;margin:0 0 4px}.sugg>p{margin:0 0 14px;color:var(--ink2);font-size:15px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.sc{display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;color:var(--navy);text-decoration:none;box-shadow:0 4px 0 var(--navy)}
+.sc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.sc .t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex-grow:1}
+.sc b{font-size:15px;line-height:1.25}.sc .pr{font-size:14px;color:var(--ink2);flex-grow:1}
+.sc button,.sc .lk{align-self:flex-start;margin-top:6px;font:700 14px Poppins,sans-serif;border:0;border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.sc .lk{background:var(--yellow);color:var(--navy)}
+.explore{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;background:var(--navy);color:#fff;border-radius:18px;padding:16px 18px}
+.explore b{font-size:17px}.explore span{display:block;font-size:14px;color:#D6DEF2}
+.cthumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cthumbs img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.cthumbs span{font-size:13px;color:var(--ink2);align-self:center;margin-left:4px}
+.upbox{background:var(--navy2);border-radius:14px;padding:14px;margin:0 0 14px;display:grid;gap:10px}
+.upbox p{margin:0;font-size:14px;color:#E6ECFA}
+.bar{height:10px;border-radius:6px;background:#0A1C4A;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+.send .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.cform{display:grid;gap:16px;background:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);box-shadow:0 8px 0 var(--navy)}
+.spsub{margin-top:clamp(36px,5vw,56px)}
+@media(max-width:600px){.ask{padding:16px;margin-top:20px}.ask b{font-size:17px}.ask .btn{width:100%}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{font-size:13px;padding:8px 10px}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header><div class="offer"><span aria-hidden="true">🎁</span><span>Get freebies with your first personalised order</span></div><div class="nav">
 <a class="logo" href="#home" aria-label="Prints by MK home"><img src="mk-logo.png" alt="Prints by MK" width="84" height="40"></a>
-<nav class="links" aria-label="Main"><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a class="btn y" href="#quote" data-q="">Get a quote</a></nav>
+<nav class="links" aria-label="Main"><a href="#specials">Specials</a><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a class="btn y" href="#quote" data-q="">Get a quote</a></nav><a class="cartbtn" id="cartbtn" href="#cart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cc" hidden>0</span></a>
 </div></header>
 
 <main>
@@ -259,24 +377,39 @@ footer p{margin:10px 0 0;max-width:360px}
 </div>
 </div></section>
 
+<section class="band specials" id="specials"><div class="wrap">
+<div class="sec-head rv"><div><p class="kick" style="color:var(--yellow)">Limited time</p><h2>Christmas &amp; New Year specials</h2></div>
+<p>Build your own: pick your options, watch the price update, and send the whole order in one message.</p></div>
+<div class="sp-grid" id="g-sp"></div>
+</div></section>
+
+<section class="band cream" id="more-specials"><div class="wrap">
+<div class="sec-head rv"><div><p class="kick" style="color:var(--pinkd)">Made to order</p><h2>Specials</h2></div>
+<p>Our most-loved custom pieces. Pick your options, add your photos and see the price as you go.</p></div>
+<div class="sp-grid" id="g-sp2"></div>
+</div></section>
+
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
 <section class="band wband" id="occasions"><div class="wrap">
 <div class="sec-head rv"><div><p class="kick" style="color:var(--pinkd)">Shop by occasion</p><h2>Make every moment yours</h2></div>
 <p style="color:var(--ink2)">The same prints, dressed up for the day. Pick an occasion to see ideas made for it.</p></div>
 <div class="occ-grid" id="g-occ"></div>
+<div class="ask rv"><div><b>Planning something else?</b><span>Tell us the occasion and your idea. We’ll design something just for it.</span></div><a class="btn y" href="#custom" data-ctx="an occasion">Tell us what you need</a></div>
 </div></section>
 
 <section class="band cream" id="diy"><div class="wrap">
 <div class="sec-head rv"><div><p class="kick" style="color:var(--pinkd)">Personal and giftable</p><h2>Personalised Prints</h2><p class="tagline" style="color:var(--pinkd);margin:10px 0 0">Memories you can hold.</p></div>
 <p>Send your photos, names or ideas. We design it, print it and deliver it. Tap any product to see samples and try your own photo.</p></div>
 <div class="grid" id="g-diy"></div>
+<div class="ask rv"><div><b>Couldn’t find what you’re looking for?</b><span>Tell us your idea. If it can be printed, we can make it for you.</span></div><a class="btn y" href="#custom" data-ctx="Personalised Prints">Tell us what you need</a></div>
 </div></section>
 
 <section class="band" id="corporate"><div class="wrap">
 <div class="sec-head rv"><div><p class="kick" style="color:var(--yellow)">Events, launches and teams</p><h2>Corporate Prints</h2><p class="tagline" style="color:var(--yellow);margin:10px 0 0">Your brand, printed right.</p></div>
 <p style="color:#D6DEF2">Consistent quality at volume, with design support and on-time delivery. Try your logo on any product before you ask for a quote.</p></div>
 <div class="grid" id="g-corp"></div>
+<div class="ask rv"><div><b>Need something for your brand that isn’t listed?</b><span>Merch, packaging, signage or something new: send us the brief and we’ll make it.</span></div><a class="btn y" href="#custom" data-ctx="Corporate Prints">Tell us what you need</a></div>
 </div></section>
 
 <section class="band yband"><div class="wrap">
@@ -295,8 +428,10 @@ footer p{margin:10px 0 0;max-width:360px}
 <div class="row"><a class="btn y" id="owa" href="#" target="_blank" rel="noopener">Plan my order on WhatsApp</a></div></div>
 <canvas id="obig" width="900" height="675" role="img" aria-label="Occasion sample"></canvas>
 </div>
+<div id="ospec"></div>
 <div class="sec-head"><div><h2 id="ogh"></h2></div></div>
 <div class="grid" id="g-ocard"></div>
+<div class="ask rv" id="oask"><div><b>Have something else in mind?</b><span>We make custom pieces for every occasion. Tell us your idea.</span></div><a class="btn y" href="#custom" id="oaskbtn" data-ctx="">Tell us what you need</a></div>
 </div></section></div>
 
 <div class="view cream" id="v-product" hidden><section class="band"><div class="wrap">
@@ -307,7 +442,7 @@ footer p{margin:10px 0 0;max-width:360px}
 <canvas id="big" width="900" height="675" role="img" aria-label="Product preview"></canvas>
 <div class="chips" id="chips" aria-label="Samples"></div>
 </div>
-<div class="tools">
+<div class="tools" id="ptools">
 <label class="up" for="file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4 M7 9l5-5 5 5 M4 20h16"/></svg><span id="uplabel">Try with your photo</span></label>
 <input type="file" id="file" accept="image/*">
 <div class="ctl" id="oril" hidden><span>Layout</span><span class="seg" id="ori"><button type="button" data-o="auto">Auto</button><button type="button" data-o="portrait">Portrait</button><button type="button" data-o="landscape">Landscape</button><button type="button" data-o="square">Square</button></span><span class="small" id="orimsg"></span></div>
@@ -328,11 +463,93 @@ footer p{margin:10px 0 0;max-width:360px}
 <h3>Specifications</h3><dl class="specs" id="popts"></dl>
 <p class="small" style="margin-top:10px">Typical specs. We confirm the exact size, paper and finish with your quote.</p>
 <p class="free" id="pfree" style="margin-top:22px"><span aria-hidden="true">🎁</span>Get freebies with your first personalised order</p>
-<div class="row" style="margin-top:24px"><a class="btn n" id="pquote" href="#quote">Get a quote</a><a class="btn wa" id="pwa" href="#">Ask on WhatsApp</a></div>
-<p class="note">Prices depend on size, quantity and finish, so every order gets its own quote. Need a size or paper that isn’t listed? Just ask.</p>
+<div class="row" style="margin-top:24px"><a class="btn n" id="pquote" href="#quote">Get a quote</a><a class="btn wa" id="pwa" href="#">Ask on WhatsApp</a><button class="btn o" type="button" id="padd">Add to cart</button></div>
+<p class="note">Prices depend on size, quantity and finish, so every order gets its own quote. Need a size or paper that isn’t listed? <a href="#custom" id="pcustom" data-ctx="">Tell us what you need</a>.</p>
 </div>
 </div>
 </div></section></div>
+
+<div class="view cream" id="v-build" hidden><section class="band"><div class="wrap">
+<a class="back" id="bback" href="#specials">← Specials</a>
+<div class="bld">
+<div class="bvis"><div class="bstage" id="bstage"></div><div class="incl" id="bincl"></div></div>
+<div class="bform"><span class="tag" id="btag"></span><h1 id="bname"></h1><p class="d" id="blead"></p><p class="ends" id="bends"></p>
+<div id="bsteps"></div>
+<div class="sum" id="bsum"></div>
+</div>
+</div>
+</div></section>
+<div class="bbar" id="bbar"><span>Total <b id="bbtot"></b></span><button class="btn y" type="button" id="bbadd">Add to cart</button></div>
+</div>
+
+<div class="view cream" id="v-cart" hidden><section class="band"><div class="wrap">
+<h2 style="margin-bottom:8px">Your cart</h2>
+<p style="color:var(--ink2);margin:0 0 28px;max-width:640px">Everything here goes to us in one message. Send it on WhatsApp or Instagram and we’ll confirm the details, your photos and payment in the chat.</p>
+<div class="qgrid" id="cgrid">
+<div><div id="clist"></div><div id="csug"></div></div>
+<div class="side" id="cside">
+<div class="box">
+<h3>Your details</h3>
+<div class="cfields">
+<label class="f">Your name<input id="c-name" autocomplete="name"></label>
+<label class="f">City or delivery area<input id="c-city" autocomplete="address-level2"></label>
+<label class="f">Needed by<input id="c-date" type="date"></label>
+<label class="f">Notes<textarea id="c-notes" placeholder="Anything we should know"></textarea></label>
+</div>
+<h3 style="margin-top:18px">Your message</h3>
+<p id="cmsg"></p>
+<div class="upbox" id="cup" hidden><p id="cupmsg"></p><div class="bar" id="cupbar" hidden><i></i></div><button class="btn y" type="button" id="cupbtn">Upload my photos</button></div>
+<div class="send">
+<a class="btn wa" id="c-wa" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
+<a class="btn ig" id="c-ig" href="#" target="_blank" rel="noopener">Message on Instagram</a>
+<a class="btn o" id="c-mail" href="#">Send by email</a>
+<button class="btn o" type="button" id="c-copy">Copy message</button>
+</div>
+<p class="status" id="cstatus" aria-live="polite"></p>
+<button class="rm" type="button" id="c-clear" style="color:#D6DEF2">Empty cart</button>
+</div>
+</div>
+</div>
+</div></section></div>
+
+<div class="view cream" id="v-custom" hidden><section class="band"><div class="wrap">
+<a class="back" id="xback" href="#home">← Back</a>
+<h2 style="margin-bottom:8px">Tell us what you need</h2>
+<p style="color:var(--ink2);margin:0 0 28px;max-width:640px">We make far more than we can list here. Describe your idea, and we’ll reply on WhatsApp or Instagram with options and a price. You can attach reference pictures in the chat.</p>
+<div class="qgrid">
+<div class="cform" id="xform">
+<label class="f">What are you looking for?<textarea id="x-idea" placeholder="e.g. A photo calendar shaped like a cricket bat, 20 custom thank-you cards for my wedding guests…"></textarea></label>
+<div class="f2">
+<label class="f">It’s for<select id="x-cat"><option>A personal gift</option><option>An occasion or party</option><option>My business or event</option><option>Not sure yet</option></select></label>
+<label class="f">Occasion (optional)<input id="x-occ" placeholder="e.g. Farewell, Diwali, office launch"></label>
+</div>
+<div class="f2">
+<label class="f">Quantity<input id="x-qty" inputmode="numeric" placeholder="e.g. 1, 25, 200"></label>
+<label class="f">Budget (optional)<input id="x-budget" placeholder="e.g. ₹500 to ₹800"></label>
+</div>
+<div class="f2">
+<label class="f">Needed by<input id="x-date" type="date"></label>
+<label class="f">City or delivery area<input id="x-city" autocomplete="address-level2"></label>
+</div>
+<label class="f">Your name<input id="x-name" autocomplete="name"></label>
+</div>
+<div class="side"><div class="box">
+<h3>Your message</h3>
+<p id="xmsg" style="white-space:pre-wrap;font-size:14px;background:var(--navy2);border-radius:12px;padding:12px;margin:0 0 14px;color:#E6ECFA"></p>
+<div class="send">
+<a class="btn wa" id="x-wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+<a class="btn ig" id="x-ig" href="#" target="_blank" rel="noopener">Message on Instagram</a>
+<a class="btn o" id="x-mail" href="#">Send by email</a>
+<button class="btn o" type="button" id="x-copy">Copy message</button>
+</div>
+<p class="status" id="x-status" aria-live="polite"></p>
+</div></div>
+</div>
+</div></section></div>
+
+<div class="view cream" id="v-studio" hidden></div>
+
+<div class="toast" id="toast" role="status" hidden></div>
 
 <div class="view cream" id="v-quote" hidden><section class="band"><div class="wrap">
 <a class="back" id="qback" href="#home">← Back</a>
@@ -379,7 +596,7 @@ footer p{margin:10px 0 0;max-width:360px}
 <div class="wrap fgrid">
 <div class="fbrand"><a class="logo" href="#home" aria-label="Prints by MK home"><img src="mk-logo.png" alt="Prints by MK" width="84" height="40"></a>
 <p>Personalised gifts and corporate printing, designed with you and delivered to your door.</p></div>
-<nav aria-label="Footer"><h4>Shop</h4><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a href="#quote">Get a quote</a></nav>
+<nav aria-label="Footer"><h4>Shop</h4><a href="#specials">Specials</a><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a href="#quote">Get a quote</a><a href="#custom" data-ctx="">Can’t find it? Ask us</a></nav>
 <div><h4>Talk to us</h4><a href="https://wa.me/919910639168?text=Hi%20Prints%20by%20MK!" target="_blank" rel="noopener">WhatsApp: +91 99106 39168</a><a href="https://www.instagram.com/y0ur.l0cal.printsh0p/" target="_blank" rel="noopener">Instagram: @y0ur.l0cal.printsh0p</a><a href="mailto:shop.printsbymk@gmail.com">Email: shop.printsbymk@gmail.com</a></div>
 </div>
 <div class="wrap fbot"><span>© <span id="yr">2026</span> Prints by MK</span></div>
@@ -391,18 +608,20 @@ footer p{margin:10px 0 0;max-width:360px}
 const CONFIG = {
   whatsapp: '919910639168',   // country code + number, digits only
   instagram: 'y0ur.l0cal.printsh0p',  // handle without @
-  email: 'shop.printsbymk@gmail.com'
+  email: 'shop.printsbymk@gmail.com',
+  uploadUrl: 'https://script.google.com/macros/s/AKfycbzeVPE9DxbmN411qO2zLgv6RXLqiEffy-LoAjyD875gTv5iqv663eXMc1pcBawyhZD85w/exec'   // Google Apps Script web app URL for photo uploads (see apps-script/SETUP.md). Empty = customers share photos on WhatsApp.
 };
 
 const P = [
  {id:'polaroids',sec:'diy',name:'Polaroids',mock:'polaroid',blurb:'Retro instant-style prints of your phone photos.',desc:'Your photos as classic polaroid-style prints, with a white border and space for a caption. Send portrait, landscape or square photos and we match the layout to each one.',good:['Gifts','Room decor','Scrapbooks'],spec:[['Sizes','Classic 3.5 × 4.2 in, Mini 2.1 × 3.4 in, Wide 4.2 × 3.4 in'],['Paper','300 GSM photo card'],['Finish','Matte or glossy'],['Order','Single prints or sets of 10, 20, 30+']]},
+ {id:'photo-strips',sec:'diy',name:'Photo Strips',mock:'bookmark',blurb:'Photobooth-style strips of 3 or 4 photos.',desc:'Photobooth-style photo strips, in classic colour or black and white, or Pinterest-style designs with backgrounds, text and filters.',good:['Friends','Couples','Parties'],spec:[['Layouts','3 or 4 photos, vertical or horizontal'],['Finish','Matte or glossy'],['Order','From 5 strips']]},
  {id:'greeting-cards',sec:'diy',name:'Greeting Cards',mock:'greeting',blurb:'Folded cards with your photo and message.',desc:'Folded greeting cards with your photo on the front and your own message inside. Made for birthdays, anniversaries, festivals and thank-yous.',good:['Birthdays','Festivals','Thank-yous'],spec:[['Sizes','A6 (4.1 × 5.8 in), 5 × 7 in, square 5.5 × 5.5 in'],['Paper','300 GSM card'],['Finish','Matte or gloss'],['Inside','Blank, or printed with your message'],['Order','Single cards or sets']]},
  {id:'frames',sec:'diy',name:'Frames',mock:'frame',blurb:'Your photo, printed and framed, ready to hang.',desc:'Your favourite photo printed and framed with a clean white mount. Portrait, landscape and square layouts, for a desk or a wall.',good:['Anniversaries','Birthdays','Home decor'],spec:[['Sizes','4 × 6, 5 × 7, 8 × 10, 8 × 12, 12 × 18 in, A4, A3'],['Layout','Portrait, landscape or square, matched to your photo'],['Frame','Synthetic wood in black, white or walnut'],['Front','Glass or shatter-proof acrylic'],['Print','250 GSM photo paper, matte or glossy'],['Mount','With or without a white mount'],['Style','Table-top stand or wall hook']]},
  {id:'photo-magazines',sec:'diy',name:'Magazines',mock:'magazine',blurb:'Your own glossy magazine, starring you.',desc:'A personalised magazine with your photo on the cover, fun headlines and story pages inside. A gift people keep for years, made for birthdays, anniversaries and farewells.',good:['Birthdays','Anniversaries','Farewells'],spec:[['Sizes','A4 or A5'],['Pages','8, 12, 16 or 24 pages'],['Paper','Cover 250–300 GSM gloss, inside 130–170 GSM art paper'],['Binding','Saddle stitched (stapled spine)'],['Design','Cover, headlines and page layouts designed by us']]},
  {id:'bookmarks',sec:'diy',name:'Bookmarks',mock:'bookmark',blurb:'Personalised bookmarks with a tassel.',desc:'Slim bookmarks printed with your photo, art or a favourite line, finished with a tassel.',good:['Readers','Party favours','Book clubs'],spec:[['Sizes','Standard 2 × 6 in, Slim 1.5 × 6 in'],['Paper','300 GSM card'],['Finish','Matte or gloss lamination on both sides, tassel included'],['Order','Sets of 5 bookmarks']]},
  {id:'posters',sec:'diy',name:'Posters',mock:'poster',blurb:'Room, event and fan-art posters in any size.',desc:'Bright, sharp posters of your photos and artwork, from small prints to large wall pieces. Portrait or landscape, matched to your image.',good:['Rooms and hostels','Events','Fan art'],spec:[['Sizes','A4, A3, 12 × 18 in, 18 × 24 in, A2, custom'],['Layout','Portrait, landscape or square, matched to your image'],['Paper','170 GSM matte or 200 GSM glossy photo paper']]},
  {id:'spiral',sec:'diy',name:'Spiral-bound Items',mock:'spiral',blurb:'Spiral planners, journals and photo books.',desc:'Planners, journals and photo books that lie flat and open easily, with your design on the cover.',good:['Planners','Photo books','Journals'],spec:[['Sizes','A5 (5.8 × 8.3 in), A4 (8.3 × 11.7 in)'],['Cover','300 GSM, matte or gloss laminated'],['Inside','70–100 GSM paper: ruled, plain, dotted or custom planner pages'],['Binding','Wire-O or plastic spiral'],['Pages','60 to 200 pages']]},
- {id:'calendars',sec:'diy',name:'Calendars',mock:'calendar',blurb:'Desk and wall calendars with your photos.',desc:'A calendar with a photo for every month. Your memories on show all year, with birthdays and special dates marked.',good:['New Year gifts','Family photos','Offices'],spec:[['Formats','Desk (tent) 8 × 6 in, Wall A4 or A3'],['Paper','300 GSM matte card'],['Pages','12 months, or 13 with a cover'],['Binding','Wire-O, with hanger or desk stand']]},
+ {id:'calendars',sec:'diy',hide:1,name:'Calendars',mock:'calendar',blurb:'Desk and wall calendars with your photos.',desc:'A calendar with a photo for every month. Your memories on show all year, with birthdays and special dates marked.',good:['New Year gifts','Family photos','Offices'],spec:[['Formats','Desk (tent) 8 × 6 in, Wall A4 or A3'],['Paper','300 GSM matte card'],['Pages','12 months, or 13 with a cover'],['Binding','Wire-O, with hanger or desk stand']]},
  {id:'tent-cards',sec:'diy',name:'Tent Cards',mock:'tent',blurb:'Table cards for events, cafés and occasions.',desc:'Folded table cards that stand on their own, for place names, menus, table numbers and offers.',good:['Weddings','Cafés','Events'],spec:[['Sizes','Table card 4 × 6 in (folded), place card 3.5 × 2 in'],['Paper','300–350 GSM card'],['Finish','Matte or gloss'],['Print','One side or both sides'],['Use','Names, menus, table numbers, offers']]},
  {id:'wallet-cards',sec:'diy',name:'Wallet Cards',mock:'wallet',blurb:'Pocket-size photo and message cards.',desc:'Card-sized prints of a photo or a note that fit in a wallet or phone case, made to last.',good:['Couples','Friends','Keepsakes'],spec:[['Size','3.4 × 2.1 in (standard card size)'],['Material','400 GSM laminated card, or PVC'],['Finish','Matte or glossy, rounded corners'],['Print','Photo on the front, message on the back']]},
  {id:'stickers',sec:'diy',name:'Stickers',mock:'sticker',blurb:'Waterproof vinyl stickers for laptops, bottles and phones.',desc:'Cut to the exact shape of your design, or printed as sheets with many stickers on one page. Vinyl stickers are waterproof and scratch-resistant, so they last on laptops, bottles and phones. Paper stickers suit packaging, labels and gift wrap.',good:['Laptops','Small brands','Packaging'],spec:[['Types','Die-cut singles, kiss-cut sheets, round or square labels'],['Material','Waterproof vinyl, or paper for labels'],['Finish','Matte or gloss'],['Sizes','1 to 4 in per sticker; A5 or A4 sheets']]},
@@ -417,19 +636,27 @@ const P = [
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const KW={'greeting-cards':'greeting card cards wishes thank you invitation festival',polaroids:'photo prints instax retro pictures gift',frames:'photo frame wall desk portrait landscape',  'photo-magazines':'magazine personalised gift cover story birthday anniversary farewell',bookmarks:'book reading',posters:'wall art print a3 a4 room',spiral:'planner photo book album binding notebook diary journal',calendars:'calendar desk wall new year',
- 'tent-cards':'table card place card menu wedding',  'wallet-cards':'photo card pocket love note',stickers:'sticker label laptop bottle',banners:'standee rollup roll-up flex backdrop',
+ 'tent-cards':'table card place card menu wedding',  'photo-strips':'photobooth photo booth strip strips film',  'wallet-cards':'photo card pocket love note',stickers:'sticker label laptop bottle',banners:'standee rollup roll-up flex backdrop',
  'large-format':'hoarding flex vinyl signage board',  'branded-products':'tshirt t-shirt tee bottle bag tote merch merchandise kit hamper',lanyards:'id card badge tag',
  magazines:'booklet newsletter',catalogues:'brochure booklet leaflet',  'visiting-cards':'business card',flyers:'pamphlet leaflet handbill poster'};
 const NOW=new Date(),NY=NOW.getMonth()===11?NOW.getFullYear()+1:NOW.getFullYear();
 const OCC=[
  {id:'christmas',name:'Christmas',date:[12,25],kw:'xmas santa secret santa festive december gift',short:'Secret Santa, sorted',line:'Secret Santa sorted, stockings filled and party tables set, all with your own photos and names.',
-  items:[['branded-products','Secret Santa tote bags','A gift that goes everywhere with them'],['polaroids','Christmas memory polaroids','This year’s moments, ready for the tree'],['greeting-cards','Christmas cards','Your family photo, with your own wishes inside'],['stickers','Festive sticker packs','For gift wrap, cards and laptops'],['tent-cards','Christmas party table cards','Names and menus for the big dinner'],['frames','Family Christmas frame','The family photo, framed in time'],['bookmarks','Stocking-filler bookmarks','Small gifts with a personal touch'],['spiral','Holiday journal','A spiral journal with their name on it'],['flyers','Christmas sale flyers','For shops and cafés running festive offers']]},
- {id:'new-year',name:'New Year',date:[1,1],kw:'new year nye countdown resolution party',short:'Start '+NY+' in style',line:'Start '+NY+' with your photos on the wall, your goals on paper and your brand on fresh cards.',
-  items:[['calendars',NY+' photo calendar','Twelve months of your own photos'],['spiral',NY+' planner','Plan the year in a book that’s yours'],['posters','Goals poster','Your '+NY+' goals, where you will see them'],['photo-magazines','Year-in-review magazine','The best of '+(NY-1)+', as a glossy magazine'],['greeting-cards','New Year cards','Wishes for '+NY+' with your photo on the front'],['tent-cards','Party table cards','For the countdown dinner'],['stickers','Countdown party stickers','Fun, festive and easy to share'],['visiting-cards','Fresh visiting cards','New year, new cards for your business'],['flyers','New Year offer flyers','Launch your New Year deals']]},
+  items:[['polaroids','Christmas memory polaroids','This year’s moments, ready for the tree'],['greeting-cards','Christmas cards','Your family photo, with your own wishes inside'],['stickers','Festive sticker packs','For gift wrap, cards and laptops'],['tent-cards','Christmas party tent cards','Names and menus for the big dinner'],['frames','Family Christmas frame','The family photo, framed in time'],['bookmarks','Stocking-filler bookmarks','Small gifts with a personal touch'],['flyers','Christmas sale flyers','For shops and cafés running festive offers']]},
+ {id:'new-year',name:'New Year',date:[1,1],kw:'new year nye countdown resolution party',short:'A new year, wrapped in memories',line:'Start '+NY+' with your photos on the wall, your goals on paper and your brand on fresh cards.',
+  items:[['calendars',NY+' photo calendar','Twelve months of your own photos'],['spiral',NY+' planner','Plan the year in a book that’s yours'],['posters','Goals poster','Your '+NY+' goals, where you will see them'],['photo-magazines','Year-in-review magazine','The best of '+(NY-1)+', as a glossy magazine'],['greeting-cards','New Year cards','Wishes for '+NY+' with your photo on the front'],['tent-cards','Party tent cards','For the countdown dinner'],['stickers','Countdown party stickers','Fun, festive and easy to share'],['visiting-cards','Fresh visiting cards','New year, new cards for your business'],['flyers','New Year offer flyers','Launch your New Year deals']]},
  {id:'birthday',name:'Birthday',kw:'bday birthday party kids return gift',short:'Gifts made just for them',line:'Gifts that say “made just for you”, from party table cards to a year of memories in polaroids.',
-  items:[['polaroids','Birthday polaroid set','A year of memories, printed and captioned'],['photo-magazines','Birthday magazine','Their own magazine, starring them'],['frames','Birthday photo frame','The best photo of the year, framed'],['greeting-cards','Birthday cards','A card with their photo and your words'],['tent-cards','Party table cards','Names and menus for the party table'],['stickers','Party sticker packs','Return gifts kids actually keep'],['posters','Birthday wall poster','A big, bright backdrop for the cake photo'],['spiral','Name-printed planner','A spiral planner with their name on it'],['bookmarks','Bookmark return gifts','Small, personal and easy to hand out']]},
+  items:[['polaroids','Birthday polaroid set','A year of memories, printed and captioned'],['photo-magazines','Birthday magazine','Their own magazine, starring them'],['frames','Birthday photo frame','The best photo of the year, framed'],['greeting-cards','Birthday cards','A card with their photo and your words'],['tent-cards','Party tent cards','Names and menus for the party table'],['stickers','Party sticker packs','Return gifts kids actually keep'],['posters','Birthday wall poster','A big, bright backdrop for the cake photo'],['spiral','Name-printed planner','A spiral planner with their name on it'],['bookmarks','Bookmark return gifts','Small, personal and easy to hand out']]},
  {id:'anniversary',name:'Anniversary',kw:'anniversary couple love wedding husband wife parents',short:'Your story, printed',line:'Your story, printed. Keepsakes for couples, parents and anyone counting the years together.',
-  items:[['polaroids','Our story polaroids','Your journey, one photo at a time'],['frames','Anniversary frame','The wedding photo, finally framed'],['greeting-cards','Anniversary card','Your photo on the front, your words inside'],['wallet-cards','Pocket love notes','A photo and a note to carry everywhere'],['calendars','Our year calendar','Twelve months, twelve memories'],['spiral','Memory photo book','Your years together in one book'],['photo-magazines','Our story magazine','Your love story as a glossy magazine'],['posters','Couple poster','Your favourite photo, wall-sized']]}
+  items:[['polaroids','Our story polaroids','Your journey, one photo at a time'],['frames','Anniversary frame','The wedding photo, finally framed'],['greeting-cards','Anniversary card','Your photo on the front, your words inside'],['wallet-cards','Pocket love notes','A photo and a note to carry everywhere'],['calendars','Our year calendar','Twelve months, twelve memories'],['spiral','Memory photo book','Your years together in one book'],['photo-magazines','Our story magazine','Your love story as a glossy magazine'],['posters','Couple poster','Your favourite photo, wall-sized']]},
+ {id:'valentines',name:'Valentine’s Day',date:[2,14],kw:'valentine valentines love couple girlfriend boyfriend partner february 14',short:'Say it with your photos',line:'Little things that say a lot: love notes, polaroids and photo strips of the two of you.',
+  items:[['polaroids','Love polaroids','Your favourite moments, one print at a time'],['photo-strips','Couple photo strips','Photobooth-style strips of the two of you'],['wallet-cards','Pocket love notes','A photo and a note to carry everywhere'],['greeting-cards','Valentine’s card','Your photo on the front, your words inside'],['frames','Couple frame','The best photo of you two, framed'],['photo-magazines','Our love story magazine','Your story as a glossy magazine'],['stickers','Love sticker sheet','Cute stickers made from your photos']]},
+ {id:'wedding',name:'Wedding',kw:'wedding shaadi marriage mehendi sangeet haldi reception bride groom guests',short:'For the big day and every guest',line:'From welcome standees and tent cards to guest polaroids and thank-you cards, printed to match your wedding.',
+  items:[['tent-cards','Wedding tent cards','Names, menus and table numbers'],['banners','Welcome standee','Greet guests at the venue entrance'],['greeting-cards','Invitations and thank-you cards','Printed with your photos and words'],['polaroids','Guestbook polaroids','Guests sign a polaroid of themselves'],['photo-strips','Wedding photo strips','Photobooth strips for every guest'],['stickers','Favour stickers','For return gifts and sweet boxes'],['frames','Wedding photo frame','The couple photo, framed'],['photo-magazines','Wedding story magazine','Your wedding as a glossy magazine']]},
+ {id:'farewell',name:'Farewell',kw:'farewell goodbye leaving last day batch school college office colleague send off',short:'Goodbyes worth keeping',line:'Send them off with memories they can hold: magazines, polaroids and signed posters from everyone.',
+  items:[['photo-magazines','Farewell magazine','Their time with you, as a magazine'],['polaroids','Memories polaroid set','Your best moments together, printed'],['photo-strips','Last-day photo strips','Photobooth strips from the farewell party'],['greeting-cards','Farewell card','A big card everyone can sign'],['posters','Signature poster','A photo poster the whole team signs'],['frames','Team photo frame','The group photo, framed'],['wallet-cards','Keepsake wallet card','A photo and a note to carry along']]},
+ {id:'graduation',name:'Graduation',kw:'graduation convocation batch class of school college passout yearbook',short:'Class of '+NY+', printed',line:'Celebrate the batch with yearbook magazines, polaroids and frames from the best years.',
+  items:[['photo-magazines','Batch yearbook magazine','The whole batch in one magazine'],['polaroids','Batch polaroids','One polaroid for every friend'],['frames','Graduation frame','The convocation photo, framed'],['photo-strips','Batch photo strips','Photobooth strips for the last day'],['posters','Graduation poster','The class photo, wall-sized'],['stickers','Class of '+NY+' stickers','For laptops, bottles and books'],['spiral','Memory book','A spiral book for messages from friends']]}
 ];
 const occById=Object.fromEntries(OCC.map(o=>[o.id,o]));
 /* ---- ready-made designs per product: add more here (image goes in photos/templates/) ---- */
@@ -458,13 +685,19 @@ const TH={
  birthday:{pal:[['#E8508A','#FFFFFF'],['#F5C230','#0E2A6B'],['#0E2A6B','#FFFFFF']],acc:['#F5C230','#FFFFFF','#E8508A','#5BC0EB'],word:'HAPPY BIRTHDAY'},
  anniversary:{pal:[['#8E1F45','#FFFFFF'],['#F3EAD3','#8E1F45'],['#B8326A','#FFFFFF']],acc:['#F3EAD3','#E8508A','#FFFFFF'],word:'FOREVER'},
  christmas:{pal:[['#1E5B3A','#FFFFFF'],['#C8312F','#FFFFFF'],['#F3EAD3','#1E5B3A']],acc:['#FFFFFF','#F5C230','#C8312F'],word:'MERRY CHRISTMAS'},
- 'new-year':{pal:[['#0E2A6B','#F5C230'],['#F5C230','#0E2A6B'],['#1A1A2E','#FFFFFF']],acc:['#F5C230','#E8508A','#FFFFFF','#5BC0EB'],word:String(NY)}
+ 'new-year':{pal:[['#0E2A6B','#F5C230'],['#F5C230','#0E2A6B'],['#1A1A2E','#FFFFFF']],acc:['#F5C230','#E8508A','#FFFFFF','#5BC0EB'],word:String(NY)},
+ valentines:{pal:[['#D7263D','#FFFFFF'],['#FFE3EC','#D7263D'],['#E8508A','#FFFFFF']],acc:['#FFFFFF','#FF8FB5','#F5C230'],word:'BE MINE',motif:'anniversary'},
+ wedding:{pal:[['#B7811A','#FFFFFF'],['#FBF3E4','#B7811A'],['#E8508A','#FFFFFF']],acc:['#FB7D10','#F7B8C8','#FFFFFF','#F5C230'],word:'JUST MARRIED',motif:'anniversary'},
+ farewell:{pal:[['#2C7DB5','#FFFFFF'],['#F5C230','#0E2A6B'],['#0E2A6B','#FFFFFF']],acc:['#F5C230','#FFFFFF','#E8508A'],word:'GOOD LUCK',motif:'confetti'},
+ graduation:{pal:[['#162447','#F5C230'],['#F5C230','#162447'],['#1E5B3A','#FFFFFF']],acc:['#F5C230','#FFFFFF','#5BC0EB','#E8508A'],word:'CLASS OF '+NY,motif:'confetti'}
 };
 function heart(c,x,y,r){c.beginPath();c.moveTo(x,y+r*.3);c.bezierCurveTo(x,y,x-r,y,x-r,y+r*.35);c.bezierCurveTo(x-r,y+r*.8,x,y+r*1.05,x,y+r*1.3);c.bezierCurveTo(x,y+r*1.05,x+r,y+r*.8,x+r,y+r*.35);c.bezierCurveTo(x+r,y,x,y,x,y+r*.3);c.fill();}
 function themeArt(c,x,y,w,h,t,v){
   const T=TH[t],pp=T.pal[v%3],m=Math.min(w,h);let sd=v*97+13;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
   c.fillStyle=pp[0];c.fillRect(x,y,w,h);
   const acc=T.acc.filter(a=>a!==pp[0]);
+  if(T.motif==='confetti'){for(let i=0;i<34;i++){c.fillStyle=acc[i%acc.length];c.save();c.translate(x+rnd()*w,y+rnd()*h*.64);c.rotate(rnd()*3);c.fillRect(-m*.012,-m*.03,m*.024,m*.06);c.restore();}}
+  if(T.motif==='anniversary')t='anniversary';
   if(t==='birthday'){for(let i=0;i<26;i++){c.fillStyle=acc[i%acc.length];c.save();c.translate(x+rnd()*w,y+rnd()*h*.62);c.rotate(rnd()*3);c.fillRect(-m*.012,-m*.03,m*.024,m*.06);c.restore();}
     [[.24,.3,'#F5C230'],[.5,.22,'#5BC0EB'],[.76,.32,'#FFFFFF']].forEach(([bx,by,col],i)=>{col=col===pp[0]?'#E8508A':col;const r=m*.11;c.strokeStyle=pp[1];c.lineWidth=Math.max(1,m*.006);c.beginPath();c.moveTo(x+w*bx,y+h*by+r);c.lineTo(x+w*bx+(i-1)*m*.03,y+h*.62);c.stroke();c.fillStyle=col;c.beginPath();c.ellipse(x+w*bx,y+h*by,r*.82,r,0,0,7);c.fill();});}
   if(t==='anniversary'){for(let i=0;i<9;i++){c.fillStyle=acc[i%acc.length];c.globalAlpha=.55+rnd()*.45;heart(c,x+w*(.1+rnd()*.8),y+h*(.05+rnd()*.45),m*(.04+rnd()*.07));}c.globalAlpha=1;
@@ -567,11 +800,17 @@ let quoteTpl=null,pOri='auto',cur=null,sampleV=0,quoteFor='',lastList='diy',curT
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
+const DIY_ORDER=['polaroids','photo-strips','frames','magnetic-frame','greeting-cards','photo-magazines','personalised-calendar','custom-cutouts','bookmarks','posters','spiral','tent-cards','wallet-cards','stickers'];
+const STUDIO=['polaroids','photo-strips'];
 function cards(sec){
   const g=$(sec==='diy'?'g-diy':'g-corp');
-  g.innerHTML=P.filter(p=>p.sec===sec).map((p,i)=>`<a class="card rv" style="transition-delay:${(i%4)*70}ms" href="#${p.id}"><canvas width="450" height="338" data-id="${p.id}" role="img" aria-label="${esc(p.name)} sample"></canvas><div class="t"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><span class="go">See samples →</span></div></a>`).join('');
+  const list=sec==='diy'?DIY_ORDER.map(id=>byId[id]||SP[id]).filter(Boolean):P.filter(p=>p.sec===sec&&!p.hide);
+  g.innerHTML=list.map((p,i)=>{const d=`style="transition-delay:${(i%4)*70}ms"`;
+    if(p.steps)return `<a class="card rv" ${d} href="#${p.id}">${p.img?`<img src="${p.card||p.img}" alt="" loading="lazy">`:`<canvas width="450" height="338" data-cut="1" aria-hidden="true"></canvas>`}<div class="t"><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><span class="go">Customise yours →</span></div></a>`;
+    return `<a class="card rv" ${d} href="#${p.id}"><canvas width="450" height="338" data-id="${p.id}" role="img" aria-label="${esc(p.name)} sample"></canvas><div class="t"><h3>${esc(p.name)}</h3><p>${esc(p.blurb)}</p><span class="go">${STUDIO.includes(p.id)?'Design yours →':'See samples →'}</span></div></a>`;}).join('');
+  if(sec==='diy')spDrawCuts(g);
 }
-function drawCards(){document.querySelectorAll('.card canvas').forEach((cv,i)=>{if(cv.dataset.photo)return;const th=cv.dataset.theme||null;render(cv,byId[cv.dataset.id],{v:i%3,zoom:1,ox:0,oy:0,theme:th});photoInto(cv,th?`photos/${th}-${cv.dataset.id}.jpg`:`photos/${cv.dataset.id}.jpg`);});
+function drawCards(){document.querySelectorAll('.card canvas[data-id]').forEach((cv,i)=>{if(cv.dataset.photo)return;const th=cv.dataset.theme||null;render(cv,byId[cv.dataset.id],{v:i%3,zoom:1,ox:0,oy:0,theme:th});photoInto(cv,th?`photos/${th}-${cv.dataset.id}.jpg`:`photos/${cv.dataset.id}.jpg`);});
   document.querySelectorAll('.occ canvas').forEach(cv=>{if(cv.dataset.photo)return;const o=occById[cv.dataset.occ];render(cv,byId[o.items[0][0]],{v:1,zoom:1,ox:0,oy:0,theme:o.id},true);photoInto(cv,`photos/occasion-${o.id}.jpg`);});}
 function occTiles(){
   $('g-occ').innerHTML=OCC.map((o,i)=>{const d=daysTo(o),badge=d!==null&&d<=45?`<span class="soon">${d===0?'Today!':d===1?'Tomorrow!':'In '+d+' days'}</span>`:'';
@@ -580,9 +819,11 @@ function occTiles(){
 function showOcc(o){
   const bg=TH[o.id].pal[0];$('ohero').style.background=bg[0];$('ohero').style.color=bg[1];
   $('oname').textContent=o.name;$('oline').textContent=o.line;$('ogh').textContent=o.name+' ideas';
-  $('owa').href=waLink(`Hi Prints by MK! I'm planning ${o.name} gifts. Can you help me with ideas and a quote?`);
+  $('owa').href=waLink(`Hi Prints by MK! I'm planning ${o.name} gifts. Can you help me with ideas and a quote?`);$('oaskbtn').dataset.ctx=o.name;
   const ob=$('obig');ob.dataset.photo='';render(ob,byId[o.items[0][0]],{v:1,zoom:1,ox:0,oy:0,theme:o.id},true);photoInto(ob,`photos/occasion-${o.id}.jpg`);
   $('g-ocard').innerHTML=o.items.map(([pid,nm,ln],i)=>`<a class="card rv" style="transition-delay:${(i%4)*70}ms" href="#${pid}" data-theme="${o.id}"><canvas width="450" height="338" data-id="${pid}" data-theme="${o.id}" role="img" aria-label="${esc(nm)}"></canvas><div class="t"><h3>${esc(nm)}</h3><p>${esc(ln)}</p><span class="go">See it →</span></div></a>`).join('');
+  const sl=SPECIALS.filter(x=>spOpen(x)&&x.occ&&x.occ.includes(o.id));
+  $('ospec').innerHTML=sl.length?`<h2 class="ospec-h">${esc(o.name)} specials</h2><div class="sp-grid">${sl.map(spCard).join('')}</div>`:'';spDrawCuts($('ospec'));
   drawCards();reveal();
 }
 
@@ -616,13 +857,13 @@ function showProduct(p,th){
   const O=curTheme?occById[curTheme]:null,tn=O?O.items.find(x=>x[0]===p.id)[1]:p.name,sl=p.sec==='diy'?'Personalised Prints':'Corporate Prints';
   $('backlink').href=O?'#'+O.id:'#'+lastList;$('backlink').textContent='← '+(O?O.name:sl);
   $('ptag').textContent=O?O.name+' · '+sl:sl;$('pfree').hidden=p.sec!=='diy';
-  $('pname').textContent=tn;$('pdesc').textContent=p.desc;
+  $('pname').textContent=tn;$('ptools').hidden=!!O;$('pdesc').textContent=p.desc;
   $('pgood').innerHTML=p.good.map(g=>`<span>${esc(g)}</span>`).join('');
   $('popts').innerHTML=p.spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('uplabel').textContent=mine.img?'Change image':(p.sec==='diy'?'Try with your photo':'Try with your logo or artwork');
   $('big').setAttribute('aria-label',p.name+' preview');
   $('pwa').href=waLink(`Hi Prints by MK! I'm interested in ${tn}${O?' for '+O.name:''}. Could you share options and a quote?`);
-  $('pwa').target='_blank';$('pwa').rel='noopener';
+  $('pwa').target='_blank';$('pwa').rel='noopener';$('pcustom').dataset.ctx=tn;markSeen(p.id);
   $('ctl').hidden=!mine.img;
   mine.zoom=1;mine.ox=0;mine.oy=0;$('zoom').value=1;
   chips();drawBig();
@@ -689,8 +930,285 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   if(a.getAttribute('href')==='#quote'){quoteFor=a.id==='pquote'&&cur?cur.id:(a.dataset.q||'');quoteOcc=a.id==='pquote'?curTheme:null;quoteTpl=a.id==='pquote'&&curTpl()?curTpl().name:null;return;}
   pendingTheme=a.dataset.theme||null;});
 
+/* ================= SPECIALS: build-your-own products ================= */
+/* Prices live here. Edit a number and push to change it on the site. */
+const SPECIALS=[
+ {id:'christmas-gift-box',name:'Christmas Gift Box',tag:'Christmas special',season:1,combo:1,occ:['christmas'],ends:[2026,12,30],from:499,img:'photos/christmas-box-regular.jpg',
+  line:'Polaroids, a frame, photo strips, stickers and chocolate, boxed for Christmas.',
+  lead:'A ready-to-gift Christmas box filled with your photos: polaroids, a frame, photo strips, a custom sticker sheet and chocolate in custom Christmas packaging.',
+  steps:[
+   {k:'size',type:'choice',label:'Choose your box',sum:'Box',opts:[{v:'Regular',price:499},{v:'Large',price:799}]},
+   {k:'to',type:'text',sum:'Name for postcard',label:'Name for postcard',ph:'e.g. Riya',opt:true},
+   {k:'msg',type:'text',sum:'Message for postcard',label:'Message for postcard',ph:'e.g. Merry Christmas! Love, Kunal',area:true,opt:true}],
+  incl:s=>s.size==='Large'?[['📸','16 polaroids'],['🖼️','A4 frame'],['🧲','3 × 3 photo magnet frame'],['🎞️','2 Christmas photo strips'],['✨','A4 custom sticker sheet'],['✉️','1 postcard'],['🍫','Big chocolate, custom packaging']]
+                            :[['📸','9 polaroids'],['🖼️','A5 frame'],['🎞️','1 photo strip'],['✨','A5 custom sticker sheet'],['✉️','1 postcard'],['🍫','Small chocolates, custom packaging']],
+  img2:s=>s.size==='Large'?'photos/christmas-box-large.jpg':'photos/christmas-box-regular.jpg'},
+ {id:'vision-board-kit',name:'Vision Board Kit',tag:'New Year special',season:1,combo:1,occ:['new-year'],ends:[2027,1,31],from:499,img:'photos/vision-board-kit.jpg',
+  line:'Everything to plan your year on one board: sheets, journal, bingo card, stickers and glue.',
+  lead:'Build your own vision board for the year ahead. Pick your size and base, tell us what your two custom sheets should be about, and add extras.',
+  steps:[
+   {k:'size',type:'choice',label:'Choose your size',sum:'Size',opts:[{v:'A4',price:499},{v:'A3',price:699}]},
+   {k:'base',type:'choice',sum:'Base',label:'Choose your base',note:'Included in the price',opts:[{v:'Frame'},{v:'Canvas'},{v:'Easel board'}]},
+   {k:'themes',type:'multi',sum:'Custom sheets',max:2,label:'What should your 2 custom sheets be about?',note:'Pick up to 2',opts:['Career','Travel','Health & fitness','Love','Money','Study','Self-care','Family','Spiritual','Home']},
+   {k:'words',type:'text',sum:'Words',label:'Words, quotes or names for your custom sheets',ph:'e.g. Year of yes · Paris · Riya 2027',opt:true},
+   {k:'addons',type:'check',add:true,label:'Add-ons',opts:[{v:'Calendar',price:159},{v:'52 weekly to-do list sheets',price:299}]}],
+  incl:s=>[['💌','Letter to your future self'],['🖼️','5 standard sheets, 10 photos each'],['🎨','2 custom sheets'+(s.themes.length?': '+s.themes.join(' & '):'')],['📓','Journal sheet'],['🎯','Vision board bingo card'],['✉️','Postcard'],['🧴','Glue'],['✨','Sticker sheet'],['🪧',s.base+' base']].concat(s.addons.map(a=>[a==='Calendar'?'📅':'✅',a,1]))},
+ {id:'personalised-calendar',name:'Personalised Calendar',tag:'Special',occ:['new-year'],from:199,img:'photos/templates/calendar-photo.jpg',card:'photos/personalised-calendar.jpg',
+  line:'Spiral, pocket or desk calendars with your photos and your words.',
+  lead:'A calendar that feels like a keepsake. Choose the style, size and design, then add your own photos and words.',
+  steps:[
+   {k:'style',type:'choice',sum:'Style',label:'Calendar style',opts:[{v:'Spiral-bound',sub:'A5 or A4',sizes:['A5','A4']},{v:'Pocket calendar cards',sub:'A6 or A5',sizes:['A6','A5']},{v:'Desk calendar with easel',sub:'A6 or A5',sizes:['A6','A5']}]},
+   {k:'size',type:'choice',label:'Size',sum:'Size',opts:[{v:'A6',price:199},{v:'A5',price:299},{v:'A4',price:399}],allow:s=>(SP['personalised-calendar'].steps[0].opts.find(o=>o.v===s.style)||{sizes:[]}).sizes},
+   {k:'design',type:'choice',sum:'Design',label:'Design',opts:[{v:'Vintage stamp',sub:'Illustrated, ready-made'},{v:'Pink tulips',sub:'Photo landscapes, ready-made'},{v:'Your photos',sub:'Your own photo on every month'}]},
+   {k:'orient',type:'choice',sum:'Orientation',label:'Orientation',opts:[{v:'Portrait'},{v:'Landscape'}],show:s=>s.design==='Your photos'},
+   {k:'photos',type:'photos',sum:'Photos',label:'Your photos',need:s=>12,note:'One for each month. You can also send them on WhatsApp.',opt:true,show:s=>s.design==='Your photos'},
+   {k:'text',type:'text',sum:'Custom text',label:'Custom text',ph:'e.g. The Sharma family 2027, or birthdays to mark',opt:true},
+   {k:'stick',type:'check',label:'Extras',opts:[{v:'Make it into stickers',sub:'On request; we’ll discuss it with you'}]}],
+  incl:s=>[s.style+', '+s.size,'Design: '+s.design+(s.design==='Your photos'?' ('+s.orient.toLowerCase()+')':''),'12 months'+(s.design==='Your photos'?', with your photos':'')].concat(s.text?['Your text: '+s.text]:[]).concat(s.stick),
+  img2:s=>s.design==='Vintage stamp'?'photos/templates/calendar-vintage.jpg':'photos/templates/calendar-photo.jpg'},
+ {id:'custom-cutouts',name:'Custom Cut-outs',tag:'Special',occ:['christmas','birthday','anniversary','wedding','farewell'],from:100,img:null,
+  line:'Personalised photo cut-outs for birthdays, anniversaries, bachelorettes and Christmas.',
+  lead:'Personalised decorative photo cut-outs for celebrations, parties and gifting. Choose the occasion and pack size, and add a custom text banner if you like.',
+  steps:[
+   {k:'occ',type:'choice',sum:'Occasion',label:'What are they for?',opts:[{v:'Birthday'},{v:'Anniversary'},{v:'Bachelorette party'},{v:'Christmas'},{v:'Other'}]},
+   {k:'other',type:'text',sum:'Occasion details',label:'Tell us the occasion',ph:'e.g. Farewell, graduation',show:s=>s.occ==='Other'},
+   {k:'pack',type:'choice',sum:'Pack',label:'Pack size',opts:[{v:'Pack of 4 photos',n:4,price:100},{v:'Pack of 8 photos',n:8,price:190},{v:'Pack of 12 photos',n:12,price:270},{v:'Pack of 16 photos',n:16,price:350}]},
+   {k:'banner',type:'choice',sum:'Text banner',add:true,label:'Add a custom text banner between the images?',opts:[{v:'No'},{v:'Yes',price:99}]},
+   {k:'btext',type:'text',sum:'Banner text',label:'Banner text',ph:'e.g. Happy 21st Riya!',max:40,show:s=>s.banner==='Yes'},
+   {k:'photos',type:'photos',sum:'Photos',label:'Your photos',need:s=>(SP['custom-cutouts'].steps[2].opts.find(o=>o.v===s.pack)||{n:4}).n,note:'One photo per cut-out. You can also send them on WhatsApp.',opt:true}],
+  incl:s=>[s.pack.replace('Pack of ','')+' cut-outs','For '+(s.occ==='Other'?(s.other||'your occasion'):s.occ.toLowerCase())].concat(s.banner==='Yes'?['Text banner'+(s.btext?': “'+s.btext+'”':'')]:[])},
+ /* PLACEHOLDER PRICES below (vintage stamps, vintage polaroids, magnetic frame) until final prices are confirmed */
+ {id:'vintage-stamps',name:'Vintage Stamps',tag:'Special',from:99,img:'photos/vintage-stamps.jpg',
+  line:'Your photos as old-school postage stamps, with perforated edges.',
+  lead:'Your photos turned into vintage postage stamps, with perforated edges, a value and your caption. Great for journals, scrapbooks, letters and gifts.',
+  steps:[
+   {k:'pack',type:'choice',sum:'Pack',label:'Pack size',opts:[{v:'Pack of 6',n:6,price:99},{v:'Pack of 12',n:12,price:179},{v:'Pack of 24',n:24,price:329}]},
+   {k:'look',type:'choice',sum:'Look',label:'Look',opts:[{v:'Sepia',sub:'Warm, old-photo brown'},{v:'Black & white'},{v:'Faded colour',sub:'Soft, washed-out colours'}]},
+   {k:'back',type:'choice',sum:'Type',label:'Type',opts:[{v:'Sticker',sub:'Peel and stick'},{v:'Paper',sub:'Thick matte card'}]},
+   {k:'cap',type:'text',sum:'Caption',label:'Caption on the stamps',ph:'e.g. Paris 2026, or your names',max:24,opt:true},
+   {k:'photos',type:'photos',sum:'Photos',label:'Your photos',need:s=>(SP['vintage-stamps'].steps[0].opts.find(o=>o.v===s.pack)||{n:6}).n,note:'One photo per stamp. You can also send them on WhatsApp.',opt:true}],
+  incl:s=>[s.pack.replace('Pack of ','')+' photo stamps',s.look+' look',s.back==='Sticker'?'Sticker backed':'Printed on thick card'].concat(s.cap?['Caption: '+s.cap]:[])},
+ {id:'vintage-polaroids',name:'Vintage Polaroids',tag:'Special',from:129,img:'photos/vintage-polaroids.jpg',
+  line:'Sepia and faded-film polaroids that look like they’re from the 90s.',
+  lead:'Polaroids with an old-film feel: sepia tones, soft grain and a handwritten caption. Pick your look and pack, and add your photos.',
+  steps:[
+   {k:'pack',type:'choice',sum:'Pack',label:'Pack size',opts:[{v:'Pack of 10',n:10,price:129},{v:'Pack of 20',n:20,price:239},{v:'Pack of 30',n:30,price:339}]},
+   {k:'look',type:'choice',sum:'Look',label:'Look',opts:[{v:'Sepia'},{v:'Faded film'},{v:'Black & white'}]},
+   {k:'cap',type:'text',sum:'Caption',label:'Handwritten caption',ph:'e.g. summer ’26',max:24,opt:true},
+   {k:'photos',type:'photos',sum:'Photos',label:'Your photos',need:s=>(SP['vintage-polaroids'].steps[0].opts.find(o=>o.v===s.pack)||{n:10}).n,note:'One photo per polaroid. You can also send them on WhatsApp.',opt:true}],
+  incl:s=>[s.pack.replace('Pack of ','')+' vintage polaroids',s.look+' look','Soft film grain'].concat(s.cap?['Caption: '+s.cap]:[])},
+ {id:'magnetic-frame',name:'Magnetic Frame',tag:'Special',from:199,img:'photos/magnetic-frame.jpg',
+  line:'A grid of your photos on one magnet, made for the fridge.',
+  lead:'Your photos in a glossy grid, printed on a strong fridge magnet. Choose a 2 × 2 or 3 × 3 grid and add your photos.',
+  steps:[
+   {k:'grid',type:'choice',sum:'Grid',label:'Choose your grid',opts:[{v:'2 × 2',n:4,sub:'4 photos',price:199},{v:'3 × 3',n:9,sub:'9 photos',price:349}]},
+   {k:'qty',type:'choice',sum:'Quantity',label:'How many magnets?',opts:[{v:'1'},{v:'2',price:199},{v:'3',price:379}],add:true},
+   {k:'photos',type:'photos',sum:'Photos',label:'Your photos',need:s=>(s.grid==='3 × 3'?9:4),note:'You can also send them on WhatsApp.',opt:true}],
+  incl:s=>[s.grid+' photo grid ('+(s.grid==='3 × 3'?9:4)+' photos)','Strong fridge magnet backing','Glossy finish'].concat(s.qty!=='1'?[s.qty+' magnets']:[])}
+];
+const SP=Object.fromEntries(SPECIALS.map(x=>[x.id,x]));
+const fmt=n=>n.toLocaleString('en-IN');
+const today0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());};
+function spOpen(x){return !x.ends||today0()<=new Date(x.ends[0],x.ends[1]-1,x.ends[2]);}
+function spEnds(x){if(!x.ends)return '';const e=new Date(x.ends[0],x.ends[1]-1,x.ends[2]),d=Math.round((e-today0())/864e5),ds=e.toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+  if(d<0)return 'Ended '+ds;if(d===0)return 'Last day today';if(d<=10)return d+(d===1?' day':' days')+' left · till '+ds;return 'Available till '+ds;}
+
+/* builder state */
+const BS={};
+function bState(x){if(!BS[x.id]){const s={};x.steps.forEach(st=>{s[st.k]=st.type==='choice'?st.opts[0].v:(st.type==='multi'||st.type==='check')?[]:st.type==='photos'?null:'';});BS[x.id]=s;}fixState(x,BS[x.id]);return BS[x.id];}
+function fixState(x,s){x.steps.forEach(st=>{if(st.type==='choice'&&st.allow){const a=st.allow(s);if(!a.includes(s[st.k]))s[st.k]=a[0];}});}
+const vis=(st,s)=>!st.show||st.show(s);
+function bPrice(x,s){let t=0;x.steps.forEach(st=>{if(!vis(st,s))return;
+  if(st.type==='choice'){const o=st.opts.find(o=>o.v===s[st.k]);if(o&&o.price)t+=o.price;}
+  if(st.type==='check')st.opts.forEach(o=>{if(s[st.k].includes(o.v)&&o.price)t+=o.price;});});return t;}
+function bLines(x,s){const L=[];x.steps.forEach(st=>{if(!vis(st,s))return;const v=s[st.k],lab=st.sum||st.label;
+  if(st.type==='choice'){if(st.add&&v==='No')return;const o=st.opts.find(o=>o.v===v);L.push(`${lab}: ${v}${o&&o.price&&st.add?' (+₹'+o.price+')':''}`);}
+  else if(st.type==='multi'){if(v.length)L.push(lab+': '+v.join(', '));}
+  else if(st.type==='check'){st.opts.forEach(o=>{if(v.includes(o.v))L.push(o.v+(o.price?' (+₹'+o.price+')':''));});}
+  else if(st.type==='photos'){const n=window.MKS?MKS.bagCount('b-'+x.id):0,need=st.need(s);L.push(n?`Photos: ${Math.min(n,need)} of ${need} added`:`Photos: ${need} (sending on WhatsApp)`);}
+  else if(v.trim())L.push(lab+': '+v.trim());});return L;}
+function bMissing(x,s){return x.steps.filter(st=>vis(st,s)&&st.type==='text'&&!st.opt&&!s[st.k].trim()).map(st=>st.label);}
+
+let curB=null;
+function showBuild(x){curB=x;const s=bState(x);
+  $('btag').textContent=x.tag;$('bname').textContent=x.name;$('blead').textContent=x.lead;
+  $('bends').textContent=spEnds(x);$('bends').hidden=!x.ends;markSeen(x.id);
+  const o=x.season&&x.occ&&occById[x.occ[0]];$('bback').href=o?'#'+o.id:'#more-specials';$('bback').textContent='← '+(o?o.name:'Specials');
+  bSteps();bUpdate();}
+function bSteps(){const x=curB,s=bState(x);let n=0;
+  $('bsteps').innerHTML=x.steps.map(st=>{if(!vis(st,s))return '';n++;const id='b-'+st.k;
+    let body='';
+    if(st.type==='choice'){const allow=st.allow?st.allow(s):null;
+      body='<div class="opts">'+st.opts.filter(o=>!allow||allow.includes(o.v)).map(o=>`<label class="opt"><input type="radio" name="${id}" value="${esc(o.v)}"${s[st.k]===o.v?' checked':''}><span><b>${esc(o.v)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</span>${o.price?`<em>${st.add?'+':''}₹${fmt(o.price)}</em>`:''}</label>`).join('')+'</div>';}
+    else if(st.type==='multi'){const full=s[st.k].length>=st.max;
+      body='<div class="chipset">'+st.opts.map(v=>{const on=s[st.k].includes(v);return `<label class="tchip${on?' on':''}"><input type="checkbox" name="${id}" value="${esc(v)}"${on?' checked':''}${!on&&full?' disabled':''}>${esc(v)}</label>`;}).join('')+'</div>';}
+    else if(st.type==='check'){body='<div class="opts">'+st.opts.map(o=>`<label class="opt"><input type="checkbox" name="${id}" value="${esc(o.v)}"${s[st.k].includes(o.v)?' checked':''}><span><b>${esc(o.v)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</span>${o.price?`<em>+₹${fmt(o.price)}</em>`:''}</label>`).join('')+'</div>';}
+    else if(st.type==='photos'){body=`<div class="bphotos" data-need="${st.need(s)}"></div>`;}
+    else{const a=st.area?`<textarea id="${id}" maxlength="${st.max||200}" placeholder="${esc(st.ph||'')}">${esc(s[st.k])}</textarea>`:`<input id="${id}" maxlength="${st.max||80}" placeholder="${esc(st.ph||'')}" value="${esc(s[st.k])}">`;body=a;}
+    const combo=x.combo&&n===1?comboBox(x,s):'';
+    return `<fieldset class="bstep" data-k="${st.k}"><legend><span class="num">${n}</span>${esc(st.label)}${st.opt?' <i>(optional)</i>':''}</legend>${st.note?`<p class="small">${esc(st.note)}</p>`:''}${body}</fieldset>${combo}`;}).join('');
+  const bp=$('bsteps').querySelector('.bphotos');if(bp){if(window.MKS)MKS.picker(bp,'b-'+x.id,{need:+bp.dataset.need,onChange:()=>bUpdate()});else bp.innerHTML='<p class="small">You can send your photos on WhatsApp after you order.</p>';}
+}
+function comboBox(x,s){const it=x.incl(s);return `<div class="combo" id="bcombo"><h3>Inside your ${esc(x.id==='christmas-gift-box'?s.size+' box':s.size+' kit')}<small>${it.length} things</small></h3><div class="tiles">${it.map(([ic,t,add])=>`<div class="tile${add?' add':''}"><i aria-hidden="true">${ic}</i><span>${esc(t)}</span></div>`).join('')}</div></div>`;}
+$('bsteps').addEventListener('change',e=>{const f=e.target.closest('fieldset');if(!f||!curB)return;const st=curB.steps.find(t=>t.k===f.dataset.k),s=bState(curB);
+  if(st.type==='choice')s[st.k]=e.target.value;
+  else if(st.type==='multi'||st.type==='check'){const arr=s[st.k],v=e.target.value;if(e.target.checked){if(!arr.includes(v))arr.push(v);}else s[st.k]=arr.filter(a=>a!==v);}
+  else return;
+  fixState(curB,s);const focusName=e.target.name,focusVal=e.target.value;bSteps();bUpdate();
+  const el=[...$('bsteps').querySelectorAll('input')].find(i=>i.name===focusName&&i.value===focusVal);if(el)el.focus();});
+$('bsteps').addEventListener('input',e=>{const f=e.target.closest('fieldset');if(!f||!curB)return;const st=curB.steps.find(t=>t.k===f.dataset.k);if(st.type!=='text')return;bState(curB)[st.k]=e.target.value;bUpdate();});
+
+function bUpdate(){const x=curB,s=bState(x),p=bPrice(x,s),open=spOpen(x);
+  $('bincl').innerHTML='<h3>'+(x.id==='christmas-gift-box'?'What’s in your box':x.combo?'What’s in your kit':'Your selection')+'</h3><ul>'+x.incl(s).map(t=>`<li>${esc(Array.isArray(t)?t[1]:t)}</li>`).join('')+'</ul>';
+  if(x.combo&&$('bcombo'))$('bcombo').outerHTML=comboBox(x,s);
+  const lines=bLines(x,s);
+  $('bsum').innerHTML=`<h3>Order summary</h3><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="tot"><span>Total</span><b>₹${fmt(p)}</b></div>
+    ${open?`${window.MKS?MKS.editBar('b',x.id):''}<button class="btn y" type="button" id="badd">${window.MKS&&MKS.editing('b',x.id)?'Save changes':'Add to cart'}</button><p class="small">You’ll send your photos and confirm details on WhatsApp.</p>`:`<p class="ended">This special has ended. <a href="#quote">Ask us</a> for something similar.</p>`}<p class="small err" id="berr" role="alert"></p>`;
+  $('bbtot').textContent='₹'+fmt(p);$('bbadd').disabled=!open;
+  if($('badd'))$('badd').onclick=bAdd;$('bbadd').textContent=window.MKS&&MKS.editing('b',x.id)?'Save changes':'Add to cart';if(window.MKS)MKS.wireCancel();
+  bVisual(x,s);}
+function bAdd(){const x=curB,s=bState(x),miss=bMissing(x,s);
+  if(miss.length){$('berr').textContent='Please fill in: '+miss.join(', ')+'.';const f=$('bsteps').querySelector('input:placeholder-shown,textarea:placeholder-shown');if(f)f.focus();return;}
+  const ph=x.steps.find(t=>t.type==='photos'&&vis(t,s));
+  const it={name:x.name,lines:bLines(x,s),price:bPrice(x,s),qty:1,pid:x.id,edit:{kind:'b',id:x.id,state:JSON.parse(JSON.stringify(s))}};
+  if(ph)it.need=ph.need(s);
+  if(window.MKS&&ph)MKS.attach(it,'b-'+x.id);
+  if(window.MKS&&MKS.editing('b',x.id)){MKS.finishEdit(it);return;}
+  addCart(it);}
+$('bbadd').addEventListener('click',()=>{if($('badd'))bAdd();});
+
+/* visuals */
+function bVisual(x,s){const st=$('bstage');
+  if(x.id==='custom-cutouts'){if(!st.querySelector('canvas'))st.innerHTML='<canvas id="bcv" width="900" height="675" role="img" aria-label="Preview of your cut-outs"></canvas>';drawCutouts($('bcv'),s);return;}
+  const src=x.img2?x.img2(s):x.img;let im=st.querySelector('img');if(!im){st.innerHTML='<img alt="">';im=st.querySelector('img');}
+  if(im.getAttribute('src')!==src){im.style.opacity=0;im.onload=()=>{im.style.opacity=1;};im.src=src;}
+  im.alt=x.name;im.classList.toggle('land',x.id==='personalised-calendar'&&s.design==='Your photos'&&s.orient==='Landscape');}
+function drawCutouts(cv,s){const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);
+  const map={Birthday:'birthday',Anniversary:'anniversary',Christmas:'christmas','Bachelorette party':'anniversary',Other:null};const t=map[s.occ];
+  const pal=t?TH[t].pal:PAL.map(p=>[p[0],p[3]]),bg=t==='christmas'?'#F3EAD3':t==='anniversary'?'#FBE9EF':t==='birthday'?'#FFF4D6':'#EEF2FB';
+  c.fillStyle=bg;c.fillRect(0,0,900,675);
+  const n=(SP['custom-cutouts'].steps[2].opts.find(o=>o.v===s.pack)||{n:4}).n,heart=s.occ==='Anniversary'||s.occ==='Bachelorette party',banner=s.banner==='Yes';
+  const rows=n<=4?1:2,per=Math.ceil(n/rows),r=Math.min(78,780/per/2-6),rowY=rows===1?[300]:banner?[150,520]:[190,470];
+  for(let row=0;row<rows;row++){const cnt=row===rows-1?n-per*(rows-1):per,y0=rowY[row],gap=840/cnt;
+    c.strokeStyle='#8D7B66';c.lineWidth=3;c.beginPath();c.moveTo(20,y0-r-40);c.quadraticCurveTo(450,y0-r+10,880,y0-r-40);c.stroke();
+    for(let i=0;i<cnt;i++){const cx=30+gap*(i+.5),cy=y0+Math.sin(i*1.3+row)*6,pp=pal[(i+row)%pal.length];
+      c.strokeStyle='#8D7B66';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy-r-34+Math.abs(cx-450)*.05);c.lineTo(cx,cy-r);c.stroke();
+      c.save();c.shadowColor='rgba(0,0,0,.2)';c.shadowBlur=10;c.shadowOffsetY=5;c.fillStyle='#fff';
+      if(heart)heart_(c,cx,cy-r*1.05,r*1.12);else{c.beginPath();c.arc(cx,cy,r+6,0,7);c.fill();}c.restore();
+      c.save();if(heart){c.beginPath();heartPath(c,cx,cy-r*.95,r);}else{c.beginPath();c.arc(cx,cy,r,0,7);}c.clip();
+      c.fillStyle=pp[0];c.fillRect(cx-r*1.3,cy-r*1.3,r*2.6,r*2.6);c.fillStyle=pp[1];c.globalAlpha=.85;
+      c.beginPath();c.arc(cx,cy-r*.18,r*.33,0,7);c.fill();c.beginPath();c.ellipse(cx,cy+r*.75,r*.62,r*.5,0,0,7);c.fill();c.restore();}}
+  if(banner){const txt=(s.btext||'Your text here').slice(0,40),y=rows===1?560:335;c.font='italic 800 '+Math.min(46,760/Math.max(8,txt.length)*1.6)+'px Poppins, sans-serif';
+    const w=Math.min(820,c.measureText(txt).width+80);c.save();c.shadowColor='rgba(0,0,0,.18)';c.shadowBlur=12;c.shadowOffsetY=6;c.fillStyle=pal[0][0];rr(c,450-w/2,y-42,w,84,42);c.fill();c.restore();
+    c.fillStyle=pal[0][1];c.textAlign='center';c.textBaseline='middle';c.fillText(txt,450,y+2);}
+  c.fillStyle='rgba(14,42,107,.55)';c.font='600 18px Poppins, sans-serif';c.textAlign='right';c.textBaseline='alphabetic';c.fillText('Your photos go in the cut-outs',880,655);}
+function heartPath(c,x,y,r){c.moveTo(x,y+r*.3);c.bezierCurveTo(x,y,x-r,y,x-r,y+r*.35);c.bezierCurveTo(x-r,y+r*.8,x,y+r*1.05,x,y+r*1.3);c.bezierCurveTo(x,y+r*1.05,x+r,y+r*.8,x+r,y+r*.35);c.bezierCurveTo(x+r,y,x,y,x,y+r*.3);}
+function heart_(c,x,y,r){c.beginPath();heartPath(c,x,y,r);c.fill();}
+
+/* specials cards */
+function spCard(x,i){const img=x.img?`<img src="${x.card||x.img}" alt="" loading="lazy">`:`<canvas width="450" height="338" data-cut="1" aria-hidden="true"></canvas>`;
+  return `<a class="spc rv" style="transition-delay:${(i%4)*70}ms" href="#${x.id}">${img}<div class="t">${x.ends?`<span class="soon">${esc(spEnds(x))}</span>`:''}<h3>${esc(x.name)}</h3><p>${esc(x.line)}</p><div class="spf"><span>${x.season?`from <b>₹${fmt(x.from)}</b>`:''}</span><span class="go">${x.season?'Build yours':'Customise'} →</span></div></div></a>`;}
+function spDrawCuts(root){root.querySelectorAll('canvas[data-cut]').forEach(cv=>{const k=cv.width/900,c=cv.getContext('2d');const tmp=document.createElement('canvas');tmp.width=900;tmp.height=675;drawCutouts(tmp,{occ:'Birthday',pack:'Pack of 8 photos',banner:'Yes',btext:'Happy Birthday!'});c.drawImage(tmp,0,0,cv.width,cv.height);});}
+function specialsHome(){const list=SPECIALS.filter(x=>x.season&&spOpen(x));$('specials').hidden=!list.length;$('g-sp').innerHTML=list.map(spCard).join('');
+  $('g-sp2').innerHTML=SPECIALS.filter(x=>!x.season&&spOpen(x)).map(spCard).join('');spDrawCuts($('g-sp2'));}
+
+/* ================= SEEN (for cart suggestions) ================= */
+let seen={};try{seen=JSON.parse(localStorage.getItem('mk-seen')||'{}');}catch(e){}
+function markSeen(id){if(seen[id])return;seen[id]=1;try{localStorage.setItem('mk-seen',JSON.stringify(seen));}catch(e){}}
+if('IntersectionObserver' in window){const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.25){markSeen('sec-diy');so.disconnect();}}),{threshold:[.25]});so.observe($('g-diy'));}
+
+/* ================= CART ================= */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('mk-cart')||'[]');}catch(e){cart=[];}
+function saveCart(){try{localStorage.setItem('mk-cart',JSON.stringify(cart));}catch(e){}cartUI();}
+function cartUI(){const n=cart.reduce((a,b)=>a+b.qty,0);$('cc').textContent=n;$('cc').hidden=!n;$('cartbtn').setAttribute('aria-label','Cart, '+n+' item'+(n===1?'':'s'));}
+let toastT;
+function toast(html){const t=$('toast');t.innerHTML=html;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},3500);}
+function addCart(it){it.uid=it.uid||Date.now().toString(36)+Math.random().toString(36).slice(2,6);orderId=null;cart.push(it);saveCart();toast(`Added <b>${esc(it.name)}</b> to your cart. <a href="#cart">View cart</a>`);}
+function cartTotal(){return cart.reduce((a,b)=>a+(b.price||0)*b.qty,0);}
+function cartMsg(){const L=['Hi Prints by MK! I would like to order:',''];
+  cart.forEach((it,i)=>{L.push(`${i+1}. ${it.name}${it.qty>1?' × '+it.qty:''} — ${it.price!=null?'₹'+fmt(it.price*it.qty):'price on chat'}`);it.lines.forEach(l=>L.push('   • '+l));});
+  const unpriced=cart.some(i=>i.price==null);L.push('','Total: ₹'+fmt(cartTotal())+(unpriced?' + items priced on chat':''));
+  const v=k=>$('c-'+k).value.trim();if(v('name'))L.push('Name: '+v('name'));if(v('city'))L.push('Delivery: '+v('city'));
+  if(v('date')){const t=new Date(v('date')+'T00:00');L.push('Needed by: '+(isNaN(t)?v('date'):t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})));}
+  if(v('notes'))L.push('Notes: '+v('notes'));
+  const ph=window.MKS?MKS.cartPhotos():0;
+  if(orderId)L.push('','Order ID: '+orderId+(ph?' ('+ph+' photo'+(ph===1?'':'s')+' uploaded)':''));
+  else L.push('',ph?'I have '+ph+' photo'+(ph===1?'':'s')+' ready and will share them here.':'I’ll share my photos here.');
+  return L.join('\n');}
+let orderId=null;
+function showCart(){const box=$('clist');
+  $('cgrid').classList.toggle('solo',!cart.length);
+  if(!cart.length){box.innerHTML='<div class="cempty"><div class="ic" aria-hidden="true">🛒</div><div><h3>Your cart is empty</h3><p>Build a kit, design polaroids or photo strips, or add any product. Then send everything to us in one message.</p><div class="cta"><a class="btn n" href="#specials">See the specials</a><a class="btn o" href="#diy">Personalised Prints</a></div></div></div>';}
+  else box.innerHTML=cart.map((it,i)=>{const np=(it.photos||[]).length,miss=it.need&&np<it.need;return `<div class="citem"><div>${it.edit&&window.MKS?`<button type="button" class="cname" data-a="edit" data-i="${i}">${esc(it.name)}</button>`:`<b>${esc(it.name)}</b>`}<ul>${it.lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>${np?`<div class="cthumbs" data-uid="${it.uid}"></div>`:''}${miss&&it.edit&&window.MKS?`<p class="cmiss">${np?`${it.need-np} more photo${it.need-np===1?'':'s'} needed.`:'No photos added yet.'} <button type="button" data-a="edit" data-i="${i}">Add photos</button> or share them on WhatsApp.</p>`:''}</div>
+    <div class="cq"><div class="qty"><button type="button" data-a="dec" data-i="${i}" aria-label="One fewer">−</button><span>${it.qty}</span><button type="button" data-a="inc" data-i="${i}" aria-label="One more">+</button></div>
+    <span class="cp">${it.price!=null?'₹'+fmt(it.price*it.qty):'Price on chat'}</span>${it.edit&&window.MKS?`<button type="button" class="rm" data-a="edit" data-i="${i}">Edit</button>`:''}<button type="button" class="rm" data-a="rm" data-i="${i}">Remove</button></div></div>`;}).join('')+
+    `<div class="ctot"><span>Total</span><b>₹${fmt(cartTotal())}</b></div>${cart.some(i=>i.price==null)?'<p class="small">Items marked “price on chat” are quoted on WhatsApp.</p>':''}`;
+  $('cside').hidden=!cart.length;if(window.MKS)box.querySelectorAll('.cthumbs').forEach(el=>MKS.thumbs(el,cart.find(c=>c.uid===el.dataset.uid)));suggest();updCart();}
+$('clist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,it=cart[i];if(!it)return;
+  if(b.dataset.a==='edit'){if(window.MKS)MKS.startEdit(it.uid);return;}
+  const gone=()=>{if(window.MKS)MKS.drop(it);cart.splice(i,1);};orderId=null;
+  if(b.dataset.a==='inc')it.qty=Math.min(99,it.qty+1);else if(b.dataset.a==='dec'){if(it.qty>1)it.qty--;else gone();}else gone();saveCart();showCart();});
+function updCart(){if(!cart.length)return;const m=cartMsg();$('cmsg').textContent=m;$('c-wa').href=waLink(m);$('c-ig').href=igLink();
+  $('c-mail').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Order – Prints by MK'+(orderId?' '+orderId:''))+'&body='+encodeURIComponent(m);
+  const ph=window.MKS?MKS.cartPhotos():0,need=!!(ph&&CONFIG.uploadUrl&&!orderId);
+  $('cup').hidden=!(ph&&CONFIG.uploadUrl);
+  if(!$('cup').hidden&&!upBusy){$('cupmsg').innerHTML=orderId?`✅ Your ${ph} photo${ph===1?' is':'s are'} saved with order <b>${esc(orderId)}</b>. Now send the message below.`:`<b>Step 1:</b> upload your ${ph} photo${ph===1?'':'s'} so we receive them with your order. <b>Step 2:</b> send the message.`;$('cupbtn').hidden=!!orderId;}
+  ['c-wa','c-ig','c-mail','c-copy'].forEach(k=>$(k).setAttribute('aria-disabled',need?'true':'false'));}
+let upBusy=false;
+$('cupbtn').addEventListener('click',async()=>{if(!window.MKS||upBusy)return;upBusy=true;$('cupbtn').disabled=true;$('cupbar').hidden=false;
+  const v=k=>$('c-'+k).value.trim();
+  try{orderId=await MKS.upload(cart,{name:v('name'),city:v('city'),date:v('date'),notes:v('notes'),total:cartTotal()},(done,all)=>{$('cupmsg').textContent=`Uploading photo ${Math.min(done+1,all)} of ${all}…`;$('cupbar').firstChild.style.width=Math.round(done/all*100)+'%';});
+    $('cupbar').firstChild.style.width='100%';}
+  catch(e){$('cupmsg').textContent='The upload didn’t finish: '+(e.message||e)+'. Check your connection and try again, or just send the message and share your photos in the chat.';['c-wa','c-ig','c-mail','c-copy'].forEach(k=>$(k).setAttribute('aria-disabled','false'));upBusy=false;$('cupbtn').disabled=false;$('cupbtn').textContent='Try again';return;}
+  upBusy=false;$('cupbtn').disabled=false;$('cupbar').hidden=true;updCart();});
+['name','city','date','notes'].forEach(k=>$('c-'+k).addEventListener('input',updCart));
+const cCopy=ok=>{const m=cartMsg();if(navigator.clipboard)navigator.clipboard.writeText(m).then(()=>{$('cstatus').textContent=ok;}).catch(()=>{$('cstatus').textContent='Copy blocked here. Select the message and copy it.';});};
+$('c-copy').addEventListener('click',()=>cCopy('Copied. Paste it in the chat.'));
+$('c-ig').addEventListener('click',()=>cCopy('Message copied — paste it in the Instagram chat.'));
+$('c-clear').addEventListener('click',()=>{if(window.MKS)cart.forEach(it=>MKS.drop(it));cart=[];orderId=null;saveCart();showCart();});
+$('padd').addEventListener('click',()=>{if(!cur)return;const O=curTheme?occById[curTheme]:null,t=curTpl(),tn=O?O.items.find(x=>x[0]===cur.id)[1]:cur.name,lines=[];
+  if(O)lines.push('Occasion: '+O.name);if(t)lines.push('Design: '+t.name);if(mine.img&&!O)lines.push('With my own photo');addCart({name:tn,lines,price:null,qty:1});});
+cartUI();
+
+/* ---------- cart suggestions (PLACEHOLDER prices for quick-add items) ---------- */
+const SUGG=[
+ {id:'polaroids',name:'Polaroids',img:'photos/polaroids.jpg',pr:'from ₹40 for 10',href:'#polaroids'},
+ {id:'photo-strips',name:'Photo Strips',img:'photos/photo-strips.jpg',pr:'5 strips for ₹129',href:'#photo-strips'},
+ {id:'magnetic-frame',name:'Magnetic Frame',img:'photos/magnetic-frame.jpg',pr:'from ₹199',href:'#magnetic-frame'},
+ {id:'greeting-cards',name:'Greeting card',img:'photos/greeting-cards.jpg',price:49},
+ {id:'wallet-cards',name:'Wallet card',img:'photos/wallet-cards.jpg',price:79},
+ {id:'bookmarks',name:'Bookmarks (set of 5)',img:'photos/bookmarks.jpg',price:99},
+ {id:'vintage-stamps',name:'Vintage Stamps',img:'photos/vintage-stamps.jpg',pr:'from ₹99',href:'#vintage-stamps'},
+ {id:'stickers',name:'Sticker sheet (A5)',img:'photos/stickers.jpg',price:99},
+ {id:'tent-cards',name:'Tent card',img:'photos/tent-cards.jpg',price:59}
+];
+function suggest(){const inCart=new Set(cart.map(c=>c.pid||'')),cn=new Set(cart.map(c=>c.name));
+  const pool=SUGG.filter(x=>!inCart.has(x.id)&&!cn.has(x.name));
+  const pick=pool.filter(x=>x.id==='polaroids'||x.id==='photo-strips').concat(pool.filter(x=>x.id!=='polaroids'&&x.id!=='photo-strips').sort((a,b)=>(seen[a.id]?1:0)-(seen[b.id]?1:0))).slice(0,6);
+  const exp=!seen['sec-diy']?`<div class="explore"><div><b>Seen our Personalised Prints?</b><span>Frames, magazines, calendars and more, all made with your photos.</span></div><a class="btn y" href="#diy">Explore Personalised Prints</a></div>`:'';
+  $('csug').innerHTML=pick.length?`<div class="sugg"><h3>${cart.length?'Add to your order':'Popular right now'}</h3><p>Small extras people love to add.</p><div class="sgrid">${pick.map(x=>`<div class="sc"><img src="${x.img}" alt="" loading="lazy"><div class="t"><b>${esc(x.name)}</b><span class="pr">${x.price?'₹'+fmt(x.price):esc(x.pr)}</span>${x.href?`<a class="lk" href="${x.href}">Customise →</a>`:`<button type="button" data-s="${x.id}">+ Add</button>`}</div></div>`).join('')}</div>${exp}</div>`:exp;}
+$('csug').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const x=SUGG.find(s=>s.id===b.dataset.s);addCart({name:x.name,lines:[],price:x.price,qty:1,pid:x.id});showCart();});
+
+/* ---------- custom request ---------- */
+const XF=['idea','cat','occ','qty','budget','date','city','name'];
+function xMsg(){const v=k=>$('x-'+k).value.trim(),L=['Hi Prints by MK! I’m looking for something custom.',''];
+  if(v('idea'))L.push('Idea: '+v('idea'));L.push('For: '+v('cat'));if(v('occ'))L.push('Occasion: '+v('occ'));if(v('qty'))L.push('Quantity: '+v('qty'));if(v('budget'))L.push('Budget: '+v('budget'));
+  if(v('date')){const t=new Date(v('date')+'T00:00');L.push('Needed by: '+(isNaN(t)?v('date'):t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})));}
+  if(v('city'))L.push('Delivery: '+v('city'));if(v('name'))L.push('Name: '+v('name'));L.push('','I can share reference pictures here.');return L.join('\n');}
+function updX(){const m=xMsg();$('xmsg').textContent=m;$('x-wa').href=waLink(m);$('x-ig').href=igLink();$('x-mail').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Custom request – Prints by MK')+'&body='+encodeURIComponent(m);}
+XF.forEach(k=>$('x-'+k).addEventListener('input',updX));
+let xCtx='';
+function showCustom(){const c=xCtx;
+  if(c){const occ=OCC.find(o=>o.name===c);if(c==='Corporate Prints')$('x-cat').value='My business or event';else if(occ||c==='an occasion'){$('x-cat').value='An occasion or party';if(occ)$('x-occ').value=occ.name;}else if(c==='Personalised Prints')$('x-cat').value='A personal gift';
+    else if(!$('x-idea').value)$('x-idea').value='Something like '+c+', but ';}
+  $('xback').href=history.length>1?'javascript:history.back()':'#home';updX();}
+const xCopy=ok=>{const m=xMsg();if(navigator.clipboard)navigator.clipboard.writeText(m).then(()=>{$('x-status').textContent=ok;}).catch(()=>{$('x-status').textContent='Copy blocked here. Select the message and copy it.';});};
+$('x-copy').addEventListener('click',()=>xCopy('Copied. Paste it in the chat.'));
+$('x-ig').addEventListener('click',()=>xCopy('Message copied — paste it in the Instagram chat.'));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#custom"]');if(a)xCtx=a.dataset.ctx||'';},true);
+
 /* ---------- search ---------- */
-const IDX=[...P.map(p=>({href:'#'+p.id,name:p.name,label:p.sec==='diy'?'Personalised Prints':'Corporate Prints',text:(p.name+' '+p.blurb+' '+(KW[p.id]||'')+' '+p.good.join(' ')).toLowerCase()})),
+const IDX=[...SPECIALS.map(x=>({href:'#'+x.id,name:x.name,label:x.season?'Special · from ₹'+x.from:'Special',text:(x.name+' '+x.line+' '+x.tag+' kit box gift cutout cut-outs calendar vision board magnet fridge stamp vintage').toLowerCase()})),...P.filter(p=>!p.hide).map(p=>({href:'#'+p.id,name:p.name,label:p.sec==='diy'?'Personalised Prints':'Corporate Prints',text:(p.name+' '+p.blurb+' '+(KW[p.id]||'')+' '+p.good.join(' ')).toLowerCase()})),
   ...OCC.map(o=>({href:'#'+o.id,name:o.name+' gifts',label:'Occasion',text:(o.name+' '+o.kw+' '+o.items.map(x=>x[1]).join(' ')).toLowerCase()}))];
 function find(q){const t=q.toLowerCase().trim().split(/\s+/).filter(Boolean);if(!t.length)return null;
   return IDX.map(it=>{const nm=it.name.toLowerCase();let sc=0;for(const w of t){const w2=w.length>3?w.replace(/s$/,''):w;
@@ -699,7 +1217,7 @@ let sOn=-1;
 function sRender(){const q=$('q').value,r=find(q),box=$('sres');sOn=-1;
   if(!r){box.hidden=true;$('q').setAttribute('aria-expanded','false');return;}
   box.innerHTML=r.length?r.map(it=>`<a href="${it.href}" role="option">${esc(it.name)}<small>${esc(it.label)}</small></a>`).join(''):
-    `<p>No exact match for “${esc(q)}”, but we print almost anything.</p><a href="${esc(waLink('Hi Prints by MK! Do you print '+q+'?'))}" target="_blank" rel="noopener">Ask us on WhatsApp<small>Reply in minutes</small></a>`;
+    `<p>No exact match for “${esc(q)}”, but we print almost anything.</p><a href="#custom" data-ctx="${esc(q)}">Tell us what you need<small>We can make it</small></a><a href="${esc(waLink('Hi Prints by MK! Do you print '+q+'?'))}" target="_blank" rel="noopener">Ask us on WhatsApp<small>Reply in minutes</small></a>`;
   box.hidden=false;$('q').setAttribute('aria-expanded','true');}
 $('q').addEventListener('input',sRender);
 $('q').addEventListener('focus',sRender);
@@ -711,23 +1229,30 @@ $('sres').addEventListener('click',e=>{if(e.target.closest('a')){$('sres').hidde
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.search'))$('sres').hidden=true;});
 
 /* ---------- ticker + reveal ---------- */
-{const names=[...P.map(p=>p.name),...OCC.map(o=>o.name+' gifts')];$('tick').innerHTML=[...names,...names].map(n=>`<span>${esc(n)}</span>`).join('');}
+{const names=[...P.filter(p=>!p.hide).map(p=>p.name),...SPECIALS.filter(x=>!x.season).map(x=>x.name),...OCC.map(o=>o.name+' gifts')];$('tick').innerHTML=[...names,...names].map(n=>`<span>${esc(n)}</span>`).join('');}
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12}):null;
 function reveal(){document.querySelectorAll('.rv:not(.in)').forEach(el=>{if(io)io.observe(el);else el.classList.add('in');});}
 
 /* ---------- routing ---------- */
 function route(){
   const h=location.hash.slice(1)||'home';
-  const show=v=>['home','occasion','product','quote'].forEach(n=>$('v-'+n).hidden=n!==v);
+  const show=v=>['home','occasion','product','quote','build','cart','custom','studio'].forEach(n=>$('v-'+n).hidden=n!==v);
+  if(window.MKS&&MKS.views[h]){show('studio');cur=null;markSeen(h);MKS.views[h]($('v-studio'),pendingTheme);window.scrollTo(0,0);return;}
+  if(h==='custom'){show('custom');cur=null;showCustom();window.scrollTo(0,0);return;}
+  if(h==='calendars'){location.replace('#personalised-calendar');return;}
+  if(SP[h]){show('build');cur=null;showBuild(SP[h]);window.scrollTo(0,0);return;}
+  if(h==='cart'){show('cart');cur=null;showCart();window.scrollTo(0,0);return;}
   if(byId[h]){show('product');showProduct(byId[h],pendingTheme);window.scrollTo(0,0);}
   else if(occById[h]){show('occasion');cur=null;showOcc(occById[h]);window.scrollTo(0,0);}
   else if(h==='quote'){show('quote');showQuote();window.scrollTo(0,0);}
-  else{show('home');cur=null;if(h==='diy'||h==='corporate'||h==='occasions'){requestAnimationFrame(()=>$(h).scrollIntoView());}else window.scrollTo(0,0);reveal();}
+  else{show('home');cur=null;if(h==='diy'||h==='corporate'||h==='occasions'||h==='specials'||h==='more-specials'){requestAnimationFrame(()=>$(h).scrollIntoView());}else window.scrollTo(0,0);reveal();}
 }
-occTiles();cards('diy');cards('corp');drawCards();
+specialsHome();occTiles();cards('diy');cards('corp');drawCards();
+window.MK={$,esc,fmt,CONFIG,addCart,toast,waLink,igLink,route,markSeen,occById,TH,getCart:()=>cart,saveCart,getBuild:id=>BS[id],setBuild:(id,v)=>{if(v)BS[id]=v;else delete BS[id];},resetOrder:()=>{orderId=null;},refreshCart:()=>{if(!$('v-cart').hidden)showCart();}};
 window.addEventListener('hashchange',route);route();
-if(document.fonts)document.fonts.ready.then(()=>{drawCards();if(cur)drawBig();if(!$('v-occasion').hidden){const o=occById[location.hash.slice(1)];if(o)showOcc(o);}});
+if(document.fonts)document.fonts.ready.then(()=>{drawCards();spDrawCuts(document);if(curB&&!$('v-build').hidden)bUpdate();if(cur)drawBig();if(!$('v-occasion').hidden){const o=occById[location.hash.slice(1)];if(o)showOcc(o);}});
 }
 </script>
+<script src="studio.js" defer></script>
 </body>
 </html>
