@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prints by MK</title>
-<meta name="description" content="Prints by MK — design, printing and delivery. Personalised prints and corporate printing.">
+<title>Prints by MK · Personalised gifts &amp; corporate printing</title>
+<meta name="description" content="Personalised polaroids, photo strips, frames, calendars and gift boxes, plus corporate printing. Design your own, see the price live and order on WhatsApp. Prints by MK, New Delhi.">
+<link rel="canonical" href="https://printsbymk.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prints by MK">
+<meta property="og:url" content="https://printsbymk.in/">
+<meta property="og:title" content="Prints by MK · Design. Print. Deliver.">
+<meta property="og:description" content="Personalised polaroids, photo strips, frames, calendars and gift boxes, plus corporate printing. Memories you can hold.">
+<meta property="og:image" content="https://printsbymk.in/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Prints by MK: Design. Print. Deliver.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://printsbymk.in/og-image.jpg">
+<meta name="theme-color" content="#0E2A6B">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Prints by MK","url":"https://printsbymk.in/","logo":"https://printsbymk.in/mk-logo.png","email":"shop.printsbymk@gmail.com","sameAs":["https://www.instagram.com/y0ur.l0cal.printsh0p/"],"contactPoint":{"@type":"ContactPoint","telephone":"+91-99106-39168","contactType":"customer service","availableLanguage":["English","Hindi"]}}</script>
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +54,7 @@ header{position:sticky;top:0;z-index:5;background:var(--navy);border-bottom:1px 
 
 .hero h1{font-size:clamp(52px,8vw,96px);font-weight:800;font-style:italic;letter-spacing:-2px;line-height:.98}
 .hero h1 span{color:var(--yellow)}
-.swoosh{width:190px;height:8px;background:var(--pink);border-radius:8px;margin:22px 0 24px;transform:rotate(-2deg)}
+.hero h1+.lead{margin-top:26px}
 .tagline{margin:0 0 14px;font-size:clamp(22px,2.4vw,28px);font-weight:700;font-style:italic;color:var(--yellow)}
 .lead{font-size:19px;color:#D6DEF2;max-width:540px;margin:0 0 28px}
 .row{display:flex;flex-wrap:wrap;gap:12px}
@@ -284,6 +298,13 @@ footer p{margin:10px 0 0;max-width:360px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 
 /* ---- v6 additions ---- */
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.req{color:var(--pink);font-style:normal;font-weight:800}
+.creq{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--yellow)}.creq:empty{display:none}
+.cfields input.miss{border-color:var(--pink);box-shadow:0 0 0 2px rgba(232,80,138,.35)}
+.upbox.done{background:#1E5B3A}.upbox.done p{color:#fff;font-size:15px}
+.sc .lt{align-self:flex-start;font-size:11px;font-weight:700;background:var(--pink);color:#fff;border-radius:10px;padding:2px 8px}
 #cgrid.solo{grid-template-columns:minmax(0,1fr)}
 .cempty{display:flex;gap:24px;align-items:center;background:#fff;border-radius:24px;padding:clamp(22px,4vw,36px);box-shadow:0 8px 0 var(--navy)}
 .cempty .ic{font-size:56px;line-height:1;flex:none}.cempty h3{font-size:24px;margin:0 0 6px}.cempty p{margin:0 0 16px;color:var(--ink2);max-width:560px}
@@ -336,7 +357,6 @@ footer p{margin:10px 0 0;max-width:360px}
 <section class="band"><div class="wrap hero">
 <div>
 <h1>Design<span>.</span><br><span>Print.</span><br>Deliver<span>.</span></h1>
-<div class="swoosh"></div>
 <p class="lead">Personalised gifts and corporate printing. Find what you need, try it with your own photo, and get a quote on WhatsApp in a minute.</p>
 <div class="search" role="search">
 <label class="sr" for="q">Search products and occasions</label>
@@ -491,14 +511,15 @@ footer p{margin:10px 0 0;max-width:360px}
 <div class="box">
 <h3>Your details</h3>
 <div class="cfields">
-<label class="f">Your name<input id="c-name" autocomplete="name"></label>
-<label class="f">City or delivery area<input id="c-city" autocomplete="address-level2"></label>
-<label class="f">Needed by<input id="c-date" type="date"></label>
-<label class="f">Notes<textarea id="c-notes" placeholder="Anything we should know"></textarea></label>
+<label class="f"><span>Your name <i class="req">*</i></span><input id="c-name" autocomplete="name" required aria-required="true"></label>
+<label class="f"><span>City or delivery area <i class="req">*</i></span><input id="c-city" autocomplete="address-level2" required aria-required="true" placeholder="e.g. Dwarka, New Delhi"></label>
+<label class="f"><span>Needed by <i class="req">*</i></span><input id="c-date" type="date" required aria-required="true"></label>
+<label class="f"><span>Notes <i>(optional)</i></span><textarea id="c-notes" placeholder="Let us know any important instructions, e.g. gift wrap it, deliver after 6 pm, call before delivery, a surprise so don’t call the receiver…"></textarea></label>
 </div>
+<p class="creq" id="creq" role="status"></p>
 <h3 style="margin-top:18px">Your message</h3>
 <p id="cmsg"></p>
-<div class="upbox" id="cup" hidden><p id="cupmsg"></p><div class="bar" id="cupbar" hidden><i></i></div><button class="btn y" type="button" id="cupbtn">Upload my photos</button></div>
+<div class="upbox" id="cup" hidden><p id="cupmsg" aria-live="polite"></p><div class="bar" id="cupbar" hidden><i></i></div><button class="btn y" type="button" id="cupbtn">Upload my photos</button></div>
 <div class="send">
 <a class="btn wa" id="c-wa" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a>
 <a class="btn ig" id="c-ig" href="#" target="_blank" rel="noopener">Message on Instagram</a>
@@ -1150,21 +1171,31 @@ $('clist').addEventListener('click',e=>{const b=e.target.closest('button[data-a]
   if(b.dataset.a==='inc')it.qty=Math.min(99,it.qty+1);else if(b.dataset.a==='dec'){if(it.qty>1)it.qty--;else gone();}else gone();saveCart();showCart();});
 function updCart(){if(!cart.length)return;const m=cartMsg();$('cmsg').textContent=m;$('c-wa').href=waLink(m);$('c-ig').href=igLink();
   $('c-mail').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Order – Prints by MK'+(orderId?' '+orderId:''))+'&body='+encodeURIComponent(m);
-  const ph=window.MKS?MKS.cartPhotos():0,need=!!(ph&&CONFIG.uploadUrl&&!orderId);
-  $('cup').hidden=!(ph&&CONFIG.uploadUrl);
-  if(!$('cup').hidden&&!upBusy){$('cupmsg').innerHTML=orderId?`✅ Your ${ph} photo${ph===1?' is':'s are'} saved with order <b>${esc(orderId)}</b>. Now send the message below.`:`<b>Step 1:</b> upload your ${ph} photo${ph===1?'':'s'} so we receive them with your order. <b>Step 2:</b> send the message.`;$('cupbtn').hidden=!!orderId;}
-  ['c-wa','c-ig','c-mail','c-copy'].forEach(k=>$(k).setAttribute('aria-disabled',need?'true':'false'));}
+  const ph=window.MKS?MKS.cartPhotos():0,need=!!(ph&&CONFIG.uploadUrl&&!orderId),miss=cMissing();
+  $('cup').hidden=!(ph&&CONFIG.uploadUrl);$('cup').classList.toggle('done',!!orderId);
+  if(!$('cup').hidden&&!upBusy){$('cupmsg').innerHTML=orderId?`✅ <b>Your ${ph} photo${ph===1?' is':'s are'} uploaded</b> with order <b>${esc(orderId)}</b>. Now tap <b>Send order on WhatsApp</b> below to place your order.`:`<b>Step 1:</b> upload your ${ph} photo${ph===1?'':'s'} so we receive them with your order. <b>Step 2:</b> send the message.`;
+    $('cupbtn').hidden=!!orderId;$('cupbtn').disabled=!!miss.length;$('cupbtn').textContent=$('cupbtn').dataset.retry?'Try again':'Upload my photos';}
+  const ml=miss.length>1?miss.slice(0,-1).join(', ')+' and '+miss[miss.length-1]:miss[0];
+  $('creq').textContent=miss.length?'Please fill in '+ml+' to '+(need?'upload your photos':'send your order')+'.':'';
+  const lock=need||miss.length>0;
+  ['c-wa','c-ig','c-mail','c-copy'].forEach(k=>{$(k).setAttribute('aria-disabled',lock?'true':'false');if(k==='c-copy')$(k).disabled=lock;});}
+const CREQ=[['name','your name'],['city','your delivery area'],['date','the date you need it by']];
+function cMissing(){return CREQ.filter(([k])=>!$('c-'+k).value.trim()).map(([,l])=>l);}
+['name','city','date'].forEach(k=>$('c-'+k).addEventListener('blur',()=>$('c-'+k).classList.toggle('miss',!$('c-'+k).value.trim())));
+{const t=new Date();$('c-date').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
 let upBusy=false;
-$('cupbtn').addEventListener('click',async()=>{if(!window.MKS||upBusy)return;upBusy=true;$('cupbtn').disabled=true;$('cupbar').hidden=false;
+$('cupbtn').addEventListener('click',async()=>{if(!window.MKS||upBusy)return;
+  if(cMissing().length){['name','city','date'].forEach(k=>$('c-'+k).classList.toggle('miss',!$('c-'+k).value.trim()));updCart();return;}
+  upBusy=true;$('cupbtn').disabled=true;$('cupbtn').textContent='Uploading…';$('cupbar').hidden=false;['c-wa','c-ig','c-mail','c-copy'].forEach(k=>$(k).setAttribute('aria-disabled','true'));
   const v=k=>$('c-'+k).value.trim();
   try{orderId=await MKS.upload(cart,{name:v('name'),city:v('city'),date:v('date'),notes:v('notes'),total:cartTotal()},(done,all)=>{$('cupmsg').textContent=`Uploading photo ${Math.min(done+1,all)} of ${all}…`;$('cupbar').firstChild.style.width=Math.round(done/all*100)+'%';});
     $('cupbar').firstChild.style.width='100%';}
-  catch(e){$('cupmsg').textContent='The upload didn’t finish: '+(e.message||e)+'. Check your connection and try again, or just send the message and share your photos in the chat.';['c-wa','c-ig','c-mail','c-copy'].forEach(k=>$(k).setAttribute('aria-disabled','false'));upBusy=false;$('cupbtn').disabled=false;$('cupbtn').textContent='Try again';return;}
-  upBusy=false;$('cupbtn').disabled=false;$('cupbar').hidden=true;updCart();});
+  catch(e){$('cupmsg').textContent='The upload didn’t finish: '+(e.message||e)+'. Check your connection and try again, or just send the message and share your photos in the chat.';upBusy=false;$('cupbar').hidden=true;$('cupbtn').dataset.retry='1';$('cupbtn').disabled=false;$('cupbtn').textContent='Try again';const ok=!cMissing().length;['c-wa','c-ig','c-mail','c-copy'].forEach(k=>$(k).setAttribute('aria-disabled',ok?'false':'true'));return;}
+  upBusy=false;delete $('cupbtn').dataset.retry;$('cupbar').hidden=true;updCart();$('cup').scrollIntoView({block:'center',behavior:'smooth'});});
 ['name','city','date','notes'].forEach(k=>$('c-'+k).addEventListener('input',updCart));
 const cCopy=ok=>{const m=cartMsg();if(navigator.clipboard)navigator.clipboard.writeText(m).then(()=>{$('cstatus').textContent=ok;}).catch(()=>{$('cstatus').textContent='Copy blocked here. Select the message and copy it.';});};
-$('c-copy').addEventListener('click',()=>cCopy('Copied. Paste it in the chat.'));
-$('c-ig').addEventListener('click',()=>cCopy('Message copied — paste it in the Instagram chat.'));
+$('c-copy').addEventListener('click',()=>{if($('c-copy').getAttribute('aria-disabled')==='true')return;cCopy('Copied. Paste it in the chat.');});
+$('c-ig').addEventListener('click',e=>{if($('c-ig').getAttribute('aria-disabled')==='true'){e.preventDefault();return;}cCopy('Message copied — paste it in the Instagram chat.');});
 $('c-clear').addEventListener('click',()=>{if(window.MKS)cart.forEach(it=>MKS.drop(it));cart=[];orderId=null;saveCart();showCart();});
 $('padd').addEventListener('click',()=>{if(!cur)return;const O=curTheme?occById[curTheme]:null,t=curTpl(),tn=O?O.items.find(x=>x[0]===cur.id)[1]:cur.name,lines=[];
   if(O)lines.push('Occasion: '+O.name);if(t)lines.push('Design: '+t.name);if(mine.img&&!O)lines.push('With my own photo');addCart({name:tn,lines,price:null,qty:1});});
@@ -1183,10 +1214,11 @@ const SUGG=[
  {id:'tent-cards',name:'Tent card',img:'photos/tent-cards.jpg',price:59}
 ];
 function suggest(){const inCart=new Set(cart.map(c=>c.pid||'')),cn=new Set(cart.map(c=>c.name));
-  const pool=SUGG.filter(x=>!inCart.has(x.id)&&!cn.has(x.name));
-  const pick=pool.filter(x=>x.id==='polaroids'||x.id==='photo-strips').concat(pool.filter(x=>x.id!=='polaroids'&&x.id!=='photo-strips').sort((a,b)=>(seen[a.id]?1:0)-(seen[b.id]?1:0))).slice(0,6);
+  const combos=SPECIALS.filter(x=>x.season&&spOpen(x)).map(x=>({id:x.id,name:x.name,img:x.card||x.img,pr:'from ₹'+fmt(x.from),href:'#'+x.id,lt:spEnds(x)}));
+  const pool=combos.concat(SUGG).filter(x=>!inCart.has(x.id)&&!cn.has(x.name)),isC=x=>!!x.lt,top=x=>x.id==='polaroids'||x.id==='photo-strips';
+  const pick=pool.filter(isC).concat(pool.filter(x=>!isC(x)&&top(x)),pool.filter(x=>!isC(x)&&!top(x)).sort((a,b)=>(seen[a.id]?1:0)-(seen[b.id]?1:0))).slice(0,6);
   const exp=!seen['sec-diy']?`<div class="explore"><div><b>Seen our Personalised Prints?</b><span>Frames, magazines, calendars and more, all made with your photos.</span></div><a class="btn y" href="#diy">Explore Personalised Prints</a></div>`:'';
-  $('csug').innerHTML=pick.length?`<div class="sugg"><h3>${cart.length?'Add to your order':'Popular right now'}</h3><p>Small extras people love to add.</p><div class="sgrid">${pick.map(x=>`<div class="sc"><img src="${x.img}" alt="" loading="lazy"><div class="t"><b>${esc(x.name)}</b><span class="pr">${x.price?'₹'+fmt(x.price):esc(x.pr)}</span>${x.href?`<a class="lk" href="${x.href}">Customise →</a>`:`<button type="button" data-s="${x.id}">+ Add</button>`}</div></div>`).join('')}</div>${exp}</div>`:exp;}
+  $('csug').innerHTML=pick.length?`<div class="sugg"><h3>${cart.length?'Add to your order':'Popular right now'}</h3><p>Small extras people love to add.</p><div class="sgrid">${pick.map(x=>`<div class="sc"><img src="${x.img}" alt="" loading="lazy"><div class="t">${x.lt?`<span class="lt">${esc(x.lt)}</span>`:''}<b>${esc(x.name)}</b><span class="pr">${x.price?'₹'+fmt(x.price):esc(x.pr)}</span>${x.href?`<a class="lk" href="${x.href}">Customise →</a>`:`<button type="button" data-s="${x.id}">+ Add</button>`}</div></div>`).join('')}</div>${exp}</div>`:exp;}
 $('csug').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const x=SUGG.find(s=>s.id===b.dataset.s);addCart({name:x.name,lines:[],price:x.price,qty:1,pid:x.id});showCart();});
 
 /* ---------- custom request ---------- */

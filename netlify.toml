@@ -1,2 +1,15 @@
 [build]
   publish = "."
+
+# Send the old Netlify address to the real domain, so Google and visitors use printsbymk.in
+[[redirects]]
+  from = "https://printsbymk.netlify.app/*"
+  to = "https://printsbymk.in/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://printsbymk.netlify.app/*"
+  to = "https://printsbymk.in/:splat"
+  status = 301
+  force = true
