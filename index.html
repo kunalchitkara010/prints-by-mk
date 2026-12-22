@@ -298,6 +298,19 @@ footer p{margin:10px 0 0;max-width:360px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 
 /* ---- v6 additions ---- */
+#splash{position:fixed;inset:0;z-index:200;background:var(--navy);display:flex;align-items:center;justify-content:center;transition:opacity .45s ease,visibility .45s;animation:spAuto .45s ease 3s forwards}
+.nosplash #splash{display:none}
+#splash.gone{opacity:0;visibility:hidden;pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.sp-logo{background:var(--cream);border-radius:24px;padding:16px 22px;animation:spPop .6s cubic-bezier(.2,1.4,.4,1) both}
+.sp-logo img{display:block;width:168px;height:auto}
+.sp-t{margin:0;font-family:Caveat,cursive;font-size:30px;color:var(--pink);animation:spFade .5s ease .35s both}
+.sp-bar{width:140px;height:5px;border-radius:5px;background:#2B4A93;overflow:hidden}.sp-bar i{display:block;height:100%;width:100%;background:var(--yellow);transform-origin:left;animation:spLoad 1s ease .2s both}
+@keyframes spPop{from{transform:scale(.6) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes spLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes spAuto{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.sp-logo,.sp-t,.sp-bar i{animation:none}}
 .btn[hidden]{display:none}
 .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .req{color:var(--pink);font-style:normal;font-weight:800}
@@ -347,9 +360,11 @@ footer p{margin:10px 0 0;max-width:360px}
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem('mk-splash'))document.documentElement.classList.add('nosplash');sessionStorage.setItem('mk-splash','1');}catch(e){}</script>
+<div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-logo"><img src="mk-logo.png" alt="" width="168" height="80"></div><p class="sp-t">Memories you can hold.</p><div class="sp-bar"><i></i></div></div></div>
 <header><div class="offer"><span aria-hidden="true">🎁</span><span>Get freebies with your first personalised order</span></div><div class="nav">
 <a class="logo" href="#home" aria-label="Prints by MK home"><img src="mk-logo.png" alt="Prints by MK" width="84" height="40"></a>
-<nav class="links" aria-label="Main"><a href="#specials">Specials</a><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a class="btn y" href="#quote" data-q="">Get a quote</a></nav><a class="cartbtn" id="cartbtn" href="#cart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cc" hidden>0</span></a>
+<nav class="links" aria-label="Main"><a href="#specials">Specials</a><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a class="btn y" href="#quote" data-q="">Order now</a></nav><a class="cartbtn" id="cartbtn" href="#cart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="cc" hidden>0</span></a>
 </div></header>
 
 <main>
@@ -357,7 +372,7 @@ footer p{margin:10px 0 0;max-width:360px}
 <section class="band"><div class="wrap hero">
 <div>
 <h1>Design<span>.</span><br><span>Print.</span><br>Deliver<span>.</span></h1>
-<p class="lead">Personalised gifts and corporate printing. Find what you need, try it with your own photo, and get a quote on WhatsApp in a minute.</p>
+<p class="lead">Personalised gifts and corporate printing. Find what you need, try it with your own photo, and order on WhatsApp in a minute.</p>
 <div class="search" role="search">
 <label class="sr" for="q">Search products and occasions</label>
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E2A6B" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -429,7 +444,7 @@ footer p{margin:10px 0 0;max-width:360px}
 <div class="sec-head rv"><div><p class="kick" style="color:var(--yellow)">Events, launches and teams</p><h2>Corporate Prints</h2><p class="tagline" style="color:var(--yellow);margin:10px 0 0">Your brand, printed right.</p></div>
 <p style="color:#D6DEF2">Consistent quality at volume, with design support and on-time delivery. Try your logo on any product before you ask for a quote.</p></div>
 <div class="grid" id="g-corp"></div>
-<div class="ask rv"><div><b>Need something for your brand that isn’t listed?</b><span>Merch, packaging, signage or something new: send us the brief and we’ll make it.</span></div><a class="btn y" href="#custom" data-ctx="Corporate Prints">Tell us what you need</a></div>
+<div class="ask rv"><div><b>Need something for your brand that isn’t listed?</b><span>Merch, packaging, signage or something new: send us the brief and we’ll make it.</span></div><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn y" href="#quote" data-q="corp">Get a quote</a><a class="btn o" href="#custom" data-ctx="Corporate Prints" style="color:#fff;border-color:#fff">Tell us what you need</a></div></div>
 </div></section>
 
 <section class="band yband"><div class="wrap">
@@ -481,10 +496,10 @@ footer p{margin:10px 0 0;max-width:360px}
 <div id="pdesigns"></div>
 <h3>Popular for</h3><div class="pills" id="pgood"></div>
 <h3>Specifications</h3><dl class="specs" id="popts"></dl>
-<p class="small" style="margin-top:10px">Typical specs. We confirm the exact size, paper and finish with your quote.</p>
+<p class="small" style="margin-top:10px">Typical specs. We confirm the exact size, paper and finish with you before printing.</p>
 <p class="free" id="pfree" style="margin-top:22px"><span aria-hidden="true">🎁</span>Get freebies with your first personalised order</p>
-<div class="row" style="margin-top:24px"><a class="btn n" id="pquote" href="#quote">Get a quote</a><a class="btn wa" id="pwa" href="#">Ask on WhatsApp</a><button class="btn o" type="button" id="padd">Add to cart</button></div>
-<p class="note">Prices depend on size, quantity and finish, so every order gets its own quote. Need a size or paper that isn’t listed? <a href="#custom" id="pcustom" data-ctx="">Tell us what you need</a>.</p>
+<div class="row" style="margin-top:24px"><a class="btn n" id="pquote" href="#quote">Order this</a><a class="btn wa" id="pwa" href="#">Ask on WhatsApp</a><button class="btn o" type="button" id="padd">Add to cart</button></div>
+<p class="note"><span id="pnote">Prices depend on size, quantity and finish, so every order gets its own quote.</span> Need a size or paper that isn’t listed? <a href="#custom" id="pcustom" data-ctx="">Tell us what you need</a>.</p>
 </div>
 </div>
 </div></section></div>
@@ -574,7 +589,7 @@ footer p{margin:10px 0 0;max-width:360px}
 
 <div class="view cream" id="v-quote" hidden><section class="band"><div class="wrap">
 <a class="back" id="qback" href="#home">← Back</a>
-<h2 style="margin-bottom:8px">Get a quote</h2>
+<h2 style="margin-bottom:8px" id="qh">Place your order</h2>
 <p style="color:var(--ink2);margin:0 0 28px;max-width:620px">Fill in what you know. Your message is written for you; send it on WhatsApp or Instagram and attach your photo or design in the chat.</p>
 <div class="qgrid">
 <form id="qform" novalidate>
@@ -617,7 +632,7 @@ footer p{margin:10px 0 0;max-width:360px}
 <div class="wrap fgrid">
 <div class="fbrand"><a class="logo" href="#home" aria-label="Prints by MK home"><img src="mk-logo.png" alt="Prints by MK" width="84" height="40"></a>
 <p>Personalised gifts and corporate printing, designed with you and delivered to your door.</p></div>
-<nav aria-label="Footer"><h4>Shop</h4><a href="#specials">Specials</a><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a href="#quote">Get a quote</a><a href="#custom" data-ctx="">Can’t find it? Ask us</a></nav>
+<nav aria-label="Footer"><h4>Shop</h4><a href="#specials">Specials</a><a href="#occasions">Occasions</a><a href="#diy">Personalised Prints</a><a href="#corporate">Corporate Prints</a><a href="#quote">Order now</a><a href="#quote" data-q="corp">Bulk &amp; corporate quote</a><a href="#custom" data-ctx="">Can’t find it? Ask us</a></nav>
 <div><h4>Talk to us</h4><a href="https://wa.me/919910639168?text=Hi%20Prints%20by%20MK!" target="_blank" rel="noopener">WhatsApp: +91 99106 39168</a><a href="https://www.instagram.com/y0ur.l0cal.printsh0p/" target="_blank" rel="noopener">Instagram: @y0ur.l0cal.printsh0p</a><a href="mailto:shop.printsbymk@gmail.com">Email: shop.printsbymk@gmail.com</a></div>
 </div>
 <div class="wrap fbot"><span>© <span id="yr">2026</span> Prints by MK</span></div>
@@ -817,7 +832,7 @@ function photoInto(cv,src){photo(src,im=>{cover(cv,im);cv.dataset.photo='1';});}
 
 /* ---------- state ---------- */
 const mine={img:null,zoom:1,ox:0,oy:0,fit:'cover'};
-let quoteTpl=null,pOri='auto',cur=null,sampleV=0,quoteFor='',lastList='diy',curTheme=null,pendingTheme=null,quoteOcc=null,touched=false,pPhotos=[];
+let quoteCorp=false,quoteTpl=null,pOri='auto',cur=null,sampleV=0,quoteFor='',lastList='diy',curTheme=null,pendingTheme=null,quoteOcc=null,touched=false,pPhotos=[];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
@@ -842,8 +857,10 @@ function showOcc(o){
   $('oname').textContent=o.name;$('oline').textContent=o.line;$('ogh').textContent=o.name+' ideas';
   $('owa').href=waLink(`Hi Prints by MK! I'm planning ${o.name} gifts. Can you help me with ideas and a quote?`);$('oaskbtn').dataset.ctx=o.name;
   const ob=$('obig');ob.dataset.photo='';render(ob,byId[o.items[0][0]],{v:1,zoom:1,ox:0,oy:0,theme:o.id},true);photoInto(ob,`photos/occasion-${o.id}.jpg`);
-  $('g-ocard').innerHTML=o.items.map(([pid,nm,ln],i)=>`<a class="card rv" style="transition-delay:${(i%4)*70}ms" href="#${pid}" data-theme="${o.id}"><canvas width="450" height="338" data-id="${pid}" data-theme="${o.id}" role="img" aria-label="${esc(nm)}"></canvas><div class="t"><h3>${esc(nm)}</h3><p>${esc(ln)}</p><span class="go">See it →</span></div></a>`).join('');
-  const sl=SPECIALS.filter(x=>spOpen(x)&&x.occ&&x.occ.includes(o.id));
+  const xs=SPECIALS.filter(x=>spOpen(x)&&x.occ&&x.occ.includes(o.id)&&!(x.combo||x.only===o.id));
+  $('g-ocard').innerHTML=xs.map((x,i)=>`<a class="card rv" style="transition-delay:${(i%4)*70}ms" href="#${x.id}">${x.img?`<img src="${x.card||x.img}" alt="" loading="lazy">`:`<canvas width="450" height="338" data-cut="1" aria-hidden="true"></canvas>`}<div class="t"><h3>${esc(x.name)}</h3><p>${esc(x.line)}</p><span class="go">Customise yours →</span></div></a>`).join('')+o.items.map(([pid,nm,ln],i)=>`<a class="card rv" style="transition-delay:${(i%4)*70}ms" href="#${pid}" data-theme="${o.id}"><canvas width="450" height="338" data-id="${pid}" data-theme="${o.id}" role="img" aria-label="${esc(nm)}"></canvas><div class="t"><h3>${esc(nm)}</h3><p>${esc(ln)}</p><span class="go">See it →</span></div></a>`).join('');
+  /* an occasion's specials hold only combos, or something made only for that occasion (set only:'<occasion id>') */
+  const sl=SPECIALS.filter(x=>spOpen(x)&&x.occ&&x.occ.includes(o.id)&&(x.combo||x.only===o.id));spDrawCuts($('g-ocard'));
   $('ospec').innerHTML=sl.length?`<h2 class="ospec-h">${esc(o.name)} specials</h2><div class="sp-grid">${sl.map(spCard).join('')}</div>`:'';spDrawCuts($('ospec'));
   drawCards();reveal();
 }
@@ -883,7 +900,9 @@ function showProduct(p,th){
   $('popts').innerHTML=p.spec.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('uplabel').textContent=mine.img?'Change image':(p.sec==='diy'?'Try with your photo':'Try with your logo or artwork');
   $('big').setAttribute('aria-label',p.name+' preview');
-  $('pwa').href=waLink(`Hi Prints by MK! I'm interested in ${tn}${O?' for '+O.name:''}. Could you share options and a quote?`);
+  const corp=p.sec==='corp';$('pquote').textContent=corp?'Get a quote':'Order this';
+  $('pnote').textContent=corp?'Prices depend on size, quantity and finish, so every bulk order gets its own quote.':'Prices depend on size, quantity and finish. We confirm yours on WhatsApp before printing.';
+  $('pwa').href=waLink(`Hi Prints by MK! I'm interested in ${tn}${O?' for '+O.name:''}. Could you share options and ${corp?'a quote':'the price'}?`);
   $('pwa').target='_blank';$('pwa').rel='noopener';$('pcustom').dataset.ctx=tn;markSeen(p.id);
   $('ctl').hidden=!mine.img;
   mine.zoom=1;mine.ox=0;mine.oy=0;$('zoom').value=1;
@@ -920,14 +939,16 @@ function message(){
   const v=k=>$('q-'+k).value.trim(),pid=v('product');
   const prod=pid==='other'?'Something else':(byId[pid]?byId[pid].name:'');
   let d='';if(v('date')){const t=new Date(v('date')+'T00:00');d=isNaN(t)?v('date'):t.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});}
-  const L=['Hi Prints by MK! I would like a quote.',''];
+  const L=['Hi Prints by MK! '+(isCorpQ()?'I would like a quote.':'I would like to place an order.'),''];
   if(prod)L.push('Product: '+prod);if(quoteOcc&&occById[quoteOcc]&&pid===quoteFor)L.push('Occasion: '+occById[quoteOcc].name);if(quoteTpl&&pid===quoteFor)L.push('Design: '+quoteTpl);if(v('qty'))L.push('Quantity: '+v('qty'));if(v('size'))L.push('Details: '+v('size'));
   if(d)L.push('Needed by: '+d);if(v('city'))L.push('Delivery: '+v('city'));if(v('notes'))L.push('Notes: '+v('notes'));if(v('name'))L.push('Name: '+v('name'));
   if(mine.img)L.push('','I have a preview and my image ready — attaching them here.');
   return L.join('\n');
 }
+function isCorpQ(){const pid=$('q-product').value;return quoteCorp||!!(byId[pid]&&byId[pid].sec==='corp');}
 function updQuote(){
-  const m=message();$('msg').textContent=m;$('q-wa').href=waLink(m);$('q-mail').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent('Quote request – Prints by MK')+'&body='+encodeURIComponent(m);$('q-ig').href=igLink();
+  $('qh').textContent=isCorpQ()?'Get a quote':'Place your order';
+  const m=message();$('msg').textContent=m;$('q-wa').href=waLink(m);$('q-mail').href='mailto:'+CONFIG.email+'?subject='+encodeURIComponent((isCorpQ()?'Quote request':'Order request')+' – Prints by MK')+'&body='+encodeURIComponent(m);$('q-ig').href=igLink();
   try{const o={};F.forEach(k=>o[k]=$('q-'+k).value);localStorage.setItem('mk-quote',JSON.stringify(o));}catch(e){}
 }
 try{const o=JSON.parse(localStorage.getItem('mk-quote')||'{}');F.forEach(k=>{if(o[k])$('q-'+k).value=o[k];});}catch(e){}
@@ -948,7 +969,7 @@ function showQuote(){
   updQuote();
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;
-  if(a.getAttribute('href')==='#quote'){quoteFor=a.id==='pquote'&&cur?cur.id:(a.dataset.q||'');quoteOcc=a.id==='pquote'?curTheme:null;quoteTpl=a.id==='pquote'&&curTpl()?curTpl().name:null;return;}
+  if(a.getAttribute('href')==='#quote'){quoteCorp=a.dataset.q==='corp';quoteFor=a.id==='pquote'&&cur?cur.id:(a.dataset.q&&a.dataset.q!=='corp'?a.dataset.q:'');if(!quoteFor&&!quoteCorp&&byId[qsel.value]&&byId[qsel.value].sec==='corp')qsel.value='';quoteOcc=a.id==='pquote'?curTheme:null;quoteTpl=a.id==='pquote'&&curTpl()?curTpl().name:null;return;}
   pendingTheme=a.dataset.theme||null;});
 
 /* ================= SPECIALS: build-your-own products ================= */
@@ -1084,7 +1105,7 @@ function bUpdate(){const x=curB,s=bState(x),p=bPrice(x,s),open=spOpen(x);
   if(x.combo&&$('bcombo'))$('bcombo').outerHTML=comboBox(x,s);
   const lines=bLines(x,s);
   $('bsum').innerHTML=`<h3>Order summary</h3><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><div class="tot"><span>Total</span><b>₹${fmt(p)}</b></div>
-    ${open?`${window.MKS?MKS.editBar('b',x.id):''}<button class="btn y" type="button" id="badd">${window.MKS&&MKS.editing('b',x.id)?'Save changes':'Add to cart'}</button><p class="small">You’ll send your photos and confirm details on WhatsApp.</p>`:`<p class="ended">This special has ended. <a href="#quote">Ask us</a> for something similar.</p>`}<p class="small err" id="berr" role="alert"></p>`;
+    ${open?`${window.MKS?MKS.editBar('b',x.id):''}<button class="btn y" type="button" id="badd">${window.MKS&&MKS.editing('b',x.id)?'Save changes':'Add to cart'}</button><p class="small">You’ll send your photos and confirm details on WhatsApp.</p>`:`<p class="ended">This special has ended. <a href="#custom" data-ctx="">Ask us</a> for something similar.</p>`}<p class="small err" id="berr" role="alert"></p>`;
   $('bbtot').textContent='₹'+fmt(p);$('bbadd').disabled=!open;
   if($('badd'))$('badd').onclick=bAdd;$('bbadd').textContent=window.MKS&&MKS.editing('b',x.id)?'Save changes':'Add to cart';if(window.MKS)MKS.wireCancel();
   bVisual(x,s);}
@@ -1285,6 +1306,11 @@ window.addEventListener('hashchange',route);route();
 if(document.fonts)document.fonts.ready.then(()=>{drawCards();spDrawCuts(document);if(curB&&!$('v-build').hidden)bUpdate();if(cur)drawBig();if(!$('v-occasion').hidden){const o=occById[location.hash.slice(1)];if(o)showOcc(o);}});
 }
 </script>
+<script>/* splash: show ~1.2s (less if reduced motion), then fade; CSS hides it after 3s even if this fails */
+(()=>{const sp=document.getElementById('splash');if(!sp||document.documentElement.classList.contains('nosplash'))return;
+ const min=matchMedia('(prefers-reduced-motion: reduce)').matches?400:1200,t0=performance.now();
+ const hide=()=>{setTimeout(()=>{sp.classList.add('gone');setTimeout(()=>sp.remove(),600);},Math.max(0,min-(performance.now()-t0)));};
+ if(document.readyState==='complete')hide();else window.addEventListener('load',hide,{once:true});setTimeout(hide,2600);})();</script>
 <script src="studio.js" defer></script>
 </body>
 </html>
